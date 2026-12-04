@@ -33,7 +33,7 @@ function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
     case "paragraph":
       return (
-        <p className="mb-4 leading-[2] last:mb-0 text-zinc-100">
+        <p className="mb-4 leading-[2] last:mb-0 text-ink-1">
           <InlineView nodes={block.inline} />
         </p>
       );
@@ -55,7 +55,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <ul className="mb-4 space-y-2 ps-6 last:mb-0 list-disc marker:text-gold-light">
           {block.items.map((item, i) => (
-            <li key={i} className="leading-[2] text-zinc-100">
+            <li key={i} className="leading-[2] text-ink-1">
               <InlineView nodes={item} />
             </li>
           ))}
@@ -66,7 +66,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <ol className="mb-4 list-decimal space-y-2 ps-6 last:mb-0 marker:text-gold-light">
           {block.items.map((item, i) => (
-            <li key={i} className="leading-[2] text-zinc-100">
+            <li key={i} className="leading-[2] text-ink-1">
               <InlineView nodes={item} />
             </li>
           ))}
@@ -75,7 +75,7 @@ function BlockView({ block }: { block: Block }) {
 
     case "quote":
       return (
-        <blockquote className="mb-4 border-r-2 border-gold/20 bg-gold/5 pr-4 py-2 rounded-l-lg last:mb-0 italic text-zinc-100">
+        <blockquote className="mb-4 border-r-2 border-gold/30 bg-gold/5 pr-4 py-2 rounded-l-lg last:mb-0 italic text-ink-2">
           <InlineView nodes={block.inline} />
         </blockquote>
       );
@@ -117,7 +117,7 @@ function InlineView({ nodes }: { nodes: Inline[] }): ReactNode {
             return (
               <code
                 key={i}
-                className="rounded bg-white/[0.04] px-1.5 py-0.5 font-mono text-[0.85em] text-zinc-100 border border-white/10"
+                className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink-1 border border-hairline"
               >
                 {node.text}
               </code>

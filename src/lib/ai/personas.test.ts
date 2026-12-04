@@ -12,9 +12,9 @@ import { buildSystemPrompt, NON_NEGOTIABLE } from "@/lib/ai/prompts";
  */
 
 describe("personas", () => {
-  it("ships the four required personas", () => {
+  it("ships the six required personas", () => {
     const ids = PERSONAS.map((p) => p.id).sort();
-    expect(ids).toEqual(["aesop", "dostoevsky", "plato", "rumi"]);
+    expect(ids).toEqual(["aesop", "al-ghazali", "aurelius", "dostoevsky", "plato", "rumi"]);
   });
 
   it("every persona has a display name, a brief and some questions", () => {

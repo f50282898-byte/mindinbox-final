@@ -128,12 +128,20 @@ export function GateDialog({
         </div>
 
         <h2 id={titleId} className="display-arabic mt-6 text-center text-2xl font-bold text-gold-light">
-          انتهت محاولاتك المجانية
+          الباب مفتوح
         </h2>
 
         <div id={bodyId} className="display-arabic mt-4 space-y-3 text-center leading-loose">
-          <p className="text-[0.95rem] text-gold-muted">
-            يمكنك العودة إلى حوارك لقراءته، أو الاطّلاع على العضويات لمعرفة ما تتيحه كل خطة.
+          <p className="text-[0.95rem] text-ink-2">
+            استخدمت محاولاتك المجانية. هذا كل ما نفرضه قبل أن تقرر.
+          </p>
+          <p className="text-[0.95rem] text-ink-2">
+            إذا أنشأت حساباً، تفتح لك <strong className="text-gold-light">أربعة عشر يوماً</strong>{" "}
+            كاملة بلا حدود — لا بطاقة، ولا تجديد تلقائي، ولا رقم بطاقة.
+          </p>
+          <p className="text-[0.95rem] text-ink-2">
+            وبعدها إن أحببت أن تبقى، فالأمر بين يديك. وإن لم تحب، فمحادثاتك التي كتبتها لك
+            وما زالت عندك.
           </p>
         </div>
 
@@ -142,23 +150,23 @@ export function GateDialog({
           <button
             type="button"
             onClick={onClose}
-            className="btn-ghost flex-1 px-6 py-3.5 text-sm font-semibold"
+            className="btn-ghost flex-1 px-6 py-3.5 text-sm font-semibold min-h-[44px]"
           >
             لاحقاً
           </button>
           <Link
-            href="/pricing"
+            href="/enter?mode=signup"
             onClick={onClose}
-            className="btn-gold flex-1 px-6 py-3.5 text-center text-sm font-semibold"
+            className="btn-gold flex-1 px-6 py-3.5 text-center text-sm font-semibold min-h-[44px]"
           >
-            استكشف العضويات
+            أنشئ حسابي — 14 يوماً مجاناً
           </Link>
         </div>
 
         <p className="mt-4 text-center text-xs text-ink-3">
           {remaining !== null && remaining !== undefined
             ? `لديك ${remaining} من المحاولات المجانية.`
-            : "يمكنك إغلاق هذه النافذة والعودة إلى القراءة."}
+            : "لا نطلب بطاقة، ولا نُعيد توجيهك إلى الدفع."}
         </p>
       </div>
     </div>

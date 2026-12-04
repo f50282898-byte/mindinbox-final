@@ -69,13 +69,13 @@ export interface AiSettings {
 export const DEFAULT_AI_SETTINGS: AiSettings = {
   providers: {
     anthropic: {
-      models: { chat: "claude-3-5-sonnet-latest", analysis: "claude-3-5-sonnet-latest", admin: "claude-3-5-haiku-latest" },
+      models: { chat: "claude-sonnet-4-5", analysis: "claude-sonnet-4-5", admin: "claude-haiku-4-5" },
     },
     gemini: {
       models: { chat: "gemini-2.5-flash", analysis: "gemini-2.5-flash", admin: "gemini-2.5-flash-lite" },
     },
     groq: {
-      models: { chat: "llama-3.3-70b-versatile", analysis: "llama-3.3-70b-versatile", admin: "llama-3.1-8b-instant" },
+      models: { chat: "openai/gpt-oss-120b", analysis: "openai/gpt-oss-120b", admin: "openai/gpt-oss-20b" },
     },
     nvidia: {
       models: {

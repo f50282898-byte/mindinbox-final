@@ -76,7 +76,7 @@ test.describe("/wisdom", () => {
     await page.goto("/wisdom");
 
     await expect(page.getByRole("radiogroup", { name: "اختر فيلسوفك" })).toBeVisible();
-    await expect(page.getByRole("radio")).toHaveCount(4);
+    await expect(page.getByRole("radio")).toHaveCount(6);
 
     // Exactly one is selected.
     await expect(page.locator('[role="radio"][aria-checked="true"]')).toHaveCount(1);

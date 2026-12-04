@@ -15,14 +15,12 @@ import { ArtLayer } from "@/components/art/ArtLayer";
 import { ArgumentGame } from "@/components/ArgumentGame";
 import { Logo } from "@/components/Logo";
 import { LENSES, lensById } from "@/components/lenses/lensToken";
-import { useAuth } from "@/lib/auth/AuthContext";
 import { useLocale } from "@/lib/i18n";
 import { AppearanceControls } from "@/components/Header";
 
 export function UtopiaHero() {
   const router = useRouter();
   const params = useSearchParams();
-  const { user } = useAuth();
   const { locale } = useLocale();
   const ar = locale === "ar";
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -41,7 +39,7 @@ export function UtopiaHero() {
   if (selectedId) search.set("philosopher", selectedId);
   if (question.trim()) search.set("q", question.trim());
   const target =
-    (user ? "/wisdom" : "/enter") + (search.size ? "?" + search.toString() : "");
+    "/wisdom" + (search.size ? "?" + search.toString() : "");
   const Arrow = ar ? ArrowUpLeft : ArrowUpRight;
 
   const practices = [

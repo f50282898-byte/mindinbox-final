@@ -21,8 +21,47 @@ export function checkBurst(uid: string | null, ip: string | null): boolean {
   keys.forEach((key, i) => bursts.set(key, [...histories[i], now]));
   return true;
 }
+interface KvLike {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
+
+const CF_CONTEXT_SYMBOL = Symbol.for("__cloudflare-request-context__");
+const KV_USER_TTL_SECONDS = 30 * 24 * 3600;
+const KV_IP_TTL_SECONDS = 2 * 24 * 3600;
+
+function getQuotaKv(): KvLike | null {
+  try {
+    const ctx = (globalThis as Record<symbol, unknown>)[CF_CONTEXT_SYMBOL] as
+      | { env?: { QUOTA_KV?: KvLike } }
+      | undefined;
+    const kv = ctx?.env?.QUOTA_KV;
+    return kv && typeof kv.get === "function" && typeof kv.put === "function" ? kv : null;
+  } catch {
+    return null;
+  }
+}
+
+async function kvReadCounts(kv: KvLike, paths: string[]): Promise<number[]> {
+  try {
+    return await Promise.all(
+      paths.map(async (p) => {
+        const raw = await kv.get(p);
+        if (raw === null || raw === undefined) return 0;
+        const n = Number(raw);
+        if (!Number.isSafeInteger(n) || n < 0) throw new QuotaUnavailable();
+        return n;
+      })
+    );
+  } catch (err) {
+    if (err instanceof QuotaUnavailable) throw err;
+    throw new QuotaUnavailable();
+  }
+}
+
 function localMode(): boolean {
   if (adminConfigured()) return false;
+  if (getQuotaKv()) return false;
   if (process.env.NODE_ENV === "production" && process.env.QUOTA_TEST_MEMORY !== "1") throw new QuotaUnavailable();
   return true;
 }
@@ -63,6 +102,11 @@ function decision(counts: number[]): QuotaDecision {
 export async function checkQuota(uid: string, ip: string | null, now = Date.now()): Promise<QuotaDecision> {
   const paths = await counterPaths(uid, ip, now);
   if (localMode()) return decision(paths.map((p) => local.get(p) ?? 0));
+  if (!adminConfigured()) {
+    const kv = getQuotaKv();
+    if (!kv) throw new QuotaUnavailable();
+    return decision(await kvReadCounts(kv, paths));
+  }
   const c = await connection();
   return decision((await Promise.all(paths.map((p) => snapshot(c, p)))).map((s) => s.count));
 }
@@ -73,6 +117,24 @@ export async function spendInteraction(uid: string, ip: string | null, now = Dat
     const counts = paths.map((p) => local.get(p) ?? 0);
     if (!decision(counts).allowed) throw new QuotaExceeded();
     paths.forEach((p, i) => local.set(p, counts[i] + 1));
+    return FREE_INTERACTIONS - counts[0] - 1;
+  }
+  if (!adminConfigured()) {
+    const kv = getQuotaKv();
+    if (!kv) throw new QuotaUnavailable();
+    const counts = await kvReadCounts(kv, paths);
+    if (!decision(counts).allowed) throw new QuotaExceeded();
+    try {
+      await Promise.all(
+        paths.map((p, i) =>
+          kv.put(p, String(counts[i] + 1), {
+            expirationTtl: p.startsWith("usage-ip/") ? KV_IP_TTL_SECONDS : KV_USER_TTL_SECONDS,
+          })
+        )
+      );
+    } catch {
+      throw new QuotaUnavailable();
+    }
     return FREE_INTERACTIONS - counts[0] - 1;
   }
   const c = await connection();

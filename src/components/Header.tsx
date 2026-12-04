@@ -152,7 +152,7 @@ export function SearchTrigger() {
               </button>
             </form>
             <div className="mt-3 pt-3 border-t border-hairline flex items-center justify-between text-xs text-ink-3">
-              <span>{t({ ar: "اضغط Enter للبحث في الحكمة", en: "Press Enter to search Wisdom" })}</span>
+              <span>{t({ ar: "اضغط زر الإدخال للبحث في الحكمة", en: "Press Enter to search Wisdom" })}</span>
               <kbd className="px-1.5 py-0.5 rounded bg-surface-2 font-mono text-[10px]">Esc</kbd>
             </div>
           </div>

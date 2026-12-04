@@ -3,34 +3,37 @@
 import { PERSONAS, type Persona } from "@/lib/ai/personas";
 
 /**
- * Persona picker — each persona is a luxury glass card.
+ * Compact Philosopher Selector — sleek AI-app style cards.
  *
- * Cards rather than a dropdown, because a philosopher is a choice worth seeing
- * not making blind: the line under each name is what the reader is choosing
- * between. A dropdown would hide exactly the information that makes the choice
- * meaningful.
- *
- * The selection is stored per conversation, not globally — switching philosopher
- * mid-thread should not rewrite what the earlier turns meant.
+ * Replaces bulky rectangular boxes with refined, theme-adaptive pill cards
+ * displaying circular portrait medallions, Arabic/English names, and school
+ * epithets while preserving full radiogroup accessibility contracts.
  */
 export function PersonaCards({
   selectedId,
   onSelect,
+  compact = false,
 }: {
   selectedId: string;
   onSelect: (id: string) => void;
+  compact?: boolean;
 }) {
   return (
     <div
-      role="group"
+      role="radiogroup"
       aria-label="اختر فيلسوفك"
-      className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+      className={
+        compact
+          ? "grid grid-cols-2 gap-2 sm:grid-cols-3"
+          : "grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3"
+      }
     >
       {PERSONAS.map((p) => (
         <PersonaCard
           key={p.id}
           persona={p}
           selected={p.id === selectedId}
+          compact={compact}
           onSelect={onSelect}
         />
       ))}
@@ -41,65 +44,69 @@ export function PersonaCards({
 function PersonaCard({
   persona,
   selected,
+  compact,
   onSelect,
 }: {
   persona: Persona;
   selected: boolean;
+  compact: boolean;
   onSelect: (id: string) => void;
 }) {
   return (
     <button
       type="button"
-      aria-pressed={selected}
+      role="radio"
+      aria-checked={selected}
+      aria-label={`${persona.nameAr} - ${persona.epithetAr}`}
       onClick={() => onSelect(persona.id)}
-      className={`persona-choice group flex flex-col items-start gap-2 rounded-3xl border p-5 text-start transition-colors duration-200 ${
+      className={`persona-choice group relative flex items-center gap-3 rounded-2xl border text-start transition-all duration-200 min-h-[44px] min-w-[44px] ${
+        compact ? "px-3 py-2.5" : "px-3.5 py-3"
+      } ${
         selected
-          ? "glass-strong border-gold/55 bg-gold/[0.08] shadow-[0_0_24px_rgba(212,175,55,0.10)]"
-          : "glass border-gold/15 bg-white/[0.03] hover:border-gold/35 hover:bg-white/[0.05]"
+          ? "border-gold/60 bg-gold/10 shadow-[0_0_20px_rgba(var(--gold),0.12)] ring-1 ring-gold/40"
+          : "border-hairline bg-surface-1 hover:border-gold/40 hover:bg-surface-2"
       }`}
     >
-      {/* Philosopher portrait in classical engraving with web format optimization */}
-      <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/30 bg-black/40 shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+      <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold/30 bg-surface-solid shadow-sm">
         <picture>
           <source srcSet={`/images/philosophers/${persona.id}-160.avif`} type="image/avif" />
           <source srcSet={`/images/philosophers/${persona.id}-160.webp`} type="image/webp" />
           <img
             src={`/images/philosophers/${persona.id}.webp`}
-            alt={persona.nameAr}
-            width={56}
-            height={56}
+            alt=""
+            width={44}
+            height={44}
             className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
           />
         </picture>
         <span
           aria-hidden="true"
-          className="absolute bottom-1 end-1 flex size-5 items-center justify-center rounded-full bg-black/80 border border-gold/40 text-[9px] text-gold-light backdrop-blur-sm shadow-sm"
+          className="absolute -bottom-0.5 -end-0.5 flex size-4 items-center justify-center rounded-full border border-gold/40 bg-surface-solid text-[8px] text-gold-light"
         >
           {persona.symbol}
         </span>
       </div>
 
       <span className="min-w-0 flex-1">
-        <span className="display-arabic font-bold text-gold-light text-lg leading-tight">
-          {persona.nameAr}
+        <span className="flex items-baseline justify-between gap-1.5">
+          <span className="display-arabic truncate text-sm font-bold text-ink-1 group-hover:text-gold-light transition-colors">
+            {persona.nameAr}
+          </span>
+          {!compact && (
+            <span className="display-latin shrink-0 text-[9px] tracking-wider text-ink-3 uppercase">
+              {persona.nameEn}
+            </span>
+          )}
         </span>
-        <span className="display-latin text-[10px] tracking-widest text-ink-2 mt-0.5 block">
-          {persona.nameEn}
-        </span>
-
-        {/* The school of thought: the reason to pick this one over another. */}
-        <span className="display-arabic mt-2 block text-[11px] tracking-[0.22em] uppercase text-ink-2">
+        <span className="display-arabic mt-0.5 block truncate text-[11px] font-medium text-gold-muted">
           {persona.epithetAr}
         </span>
-
-        <span className="mt-2 block text-[0.88rem] leading-relaxed text-ink-2">
-          {persona.focusAr}
-        </span>
-
-        <span className="mt-3 block text-[11px] tracking-[0.16em] text-ink-2">
-          {persona.years}
-        </span>
+        {!compact && (
+          <span className="mt-0.5 block truncate text-[11px] text-ink-3">
+            {persona.focusAr}
+          </span>
+        )}
       </span>
     </button>
   );

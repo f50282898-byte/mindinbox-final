@@ -375,7 +375,12 @@ export async function POST(request: Request) {
 
   const persona = getPersona(parsed.personaId ?? DEFAULT_PERSONA_ID);
   const { messages, sanitised } = buildMessages({
-    system: buildSystemPrompt({ persona, extraRules: ["اتبع طول الإجابة الذي طلبه السائل. عند غياب تحديد، اكتفِ بفكرة واحدة ومثال قصير وسؤال للتأمل في نحو 120 كلمة."] }),
+    system: buildSystemPrompt({
+      persona,
+      extraRules: [
+        `حافظ على البصمة الفكرية الخاصة بـ ${persona.nameAr} واختم رسالتك بتوقيعٍ وجيز يحمل روحه واسمه.`,
+      ],
+    }),
     turns,
   });
 

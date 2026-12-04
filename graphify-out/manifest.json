@@ -84,10 +84,10 @@
     "semantic_hash": "8c1846a92dcbf6d764cbe66a5d921967"
   },
   "e2e/wisdom.spec.ts": {
-    "mtime": 1791063204.3644302,
-    "seen": 1793574983.8363612,
-    "ast_hash": "2ec4639aa723558d8be336033ed33c09",
-    "semantic_hash": "2ec4639aa723558d8be336033ed33c09"
+    "mtime": 1796389283.7784722,
+    "seen": 1796389678.9141986,
+    "ast_hash": "38520eba506e512ee711de420a526725",
+    "semantic_hash": ""
   },
   "firebase.json": {
     "mtime": 1791053017.6771927,
@@ -114,10 +114,10 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793421206.867105,
-    "seen": 1793574983.8363783,
-    "ast_hash": "579fd9418305b2ec0d374b549a33f1f2",
-    "semantic_hash": "579fd9418305b2ec0d374b549a33f1f2"
+    "mtime": 1796389379.4063132,
+    "seen": 1796389678.9142354,
+    "ast_hash": "6de122d4406da8dd88b5afeb9f7cc20e",
+    "semantic_hash": ""
   },
   "playwright.config.ts": {
     "mtime": 1793602102.722453,
@@ -372,9 +372,9 @@
     "semantic_hash": "917a8f42240e0cbc8ba640d7f996d120"
   },
   "src/app/api/ai/route.ts": {
-    "mtime": 1793579240.2422893,
-    "seen": 1793596651.4684072,
-    "ast_hash": "d20d59f06b5b067c52c06df1b68f927e",
+    "mtime": 1796389167.170318,
+    "seen": 1796389678.9144788,
+    "ast_hash": "5c0d8362e28b6c4f5414c2c4cb97720f",
     "semantic_hash": ""
   },
   "src/app/api/auth/entitlements/route.ts": {
@@ -408,10 +408,10 @@
     "semantic_hash": "09db3ae1f4e87572485cbff7854f2d57"
   },
   "src/app/dialogue/page.tsx": {
-    "mtime": 1792194313.263597,
-    "seen": 1793574983.8365328,
-    "ast_hash": "1176f382d3b97506c71368e7e2841c70",
-    "semantic_hash": "1176f382d3b97506c71368e7e2841c70"
+    "mtime": 1795952248.9402852,
+    "seen": 1796389678.91451,
+    "ast_hash": "fa1c2de60b117266094e4173317e3ae0",
+    "semantic_hash": ""
   },
   "src/app/enter/page.tsx": {
     "mtime": 1792194312.925537,
@@ -432,8 +432,8 @@
     "semantic_hash": "1407db5227b4fa56007b7bfc52d2393a"
   },
   "src/app/journal/page.tsx": {
-    "mtime": 1793485515.1056428,
-    "seen": 1793574983.8365455,
+    "mtime": 1795952248.9490385,
+    "seen": 1796389678.9145315,
     "ast_hash": "23ded9bc73fff7df8c304a46c565417a",
     "semantic_hash": "23ded9bc73fff7df8c304a46c565417a"
   },
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "src/app/paths/page.tsx": {
-    "mtime": 1793576500.1710033,
-    "seen": 1793577646.7653003,
-    "ast_hash": "619bbc4b7774c7f07c5d825c4643124f",
+    "mtime": 1795952248.966796,
+    "seen": 1796389678.9145715,
+    "ast_hash": "cc78d0ccd765bd19a31f5856f8b4abd3",
     "semantic_hash": ""
   },
   "src/app/pricing/page.tsx": {
@@ -492,10 +492,10 @@
     "semantic_hash": "3f6c5df9b3addc95e2afe4e175c29a35"
   },
   "src/app/quotes/page.tsx": {
-    "mtime": 1792194313.1765506,
-    "seen": 1793574983.8365784,
-    "ast_hash": "ffab8305a1c3f58b17f1bdd26db9c958",
-    "semantic_hash": "ffab8305a1c3f58b17f1bdd26db9c958"
+    "mtime": 1795952248.966796,
+    "seen": 1796389678.9145894,
+    "ast_hash": "c1424fd4f4ef4cae56cabba4ea85047f",
+    "semantic_hash": ""
   },
   "src/app/robots.ts": {
     "mtime": 1792198726.7674992,
@@ -522,16 +522,16 @@
     "semantic_hash": "76643fbe021f7ea7ee75bf108966ba83"
   },
   "src/app/tracker/page.tsx": {
-    "mtime": 1792194313.1815891,
-    "seen": 1793574983.8365943,
-    "ast_hash": "c2ec5322d23e556518d8f4dea7bc1abc",
-    "semantic_hash": "c2ec5322d23e556518d8f4dea7bc1abc"
+    "mtime": 1795952248.9525692,
+    "seen": 1796389678.9146206,
+    "ast_hash": "62e3018f1cc0a3d7b5026c4c521ec3d7",
+    "semantic_hash": ""
   },
   "src/app/wisdom/page.tsx": {
-    "mtime": 1792194313.1815891,
-    "seen": 1793574983.8365974,
-    "ast_hash": "01c665c8fdf606748af3001712517d97",
-    "semantic_hash": "01c665c8fdf606748af3001712517d97"
+    "mtime": 1795952248.9193223,
+    "seen": 1796389678.9146264,
+    "ast_hash": "868a1a4728489d328eff02c11bf14fc6",
+    "semantic_hash": ""
   },
   "src/components/AccountPanel.tsx": {
     "mtime": 1793576499.9226608,
@@ -564,14 +564,14 @@
     "semantic_hash": "c00ce6077f46df5fe5b7d8a11498db26"
   },
   "src/components/DailyTracker.tsx": {
-    "mtime": 1793576499.9437292,
-    "seen": 1793577646.7653506,
-    "ast_hash": "7b687a36c2c4fcb7ea575e35ba5efe79",
+    "mtime": 1795952248.966796,
+    "seen": 1796389678.9146707,
+    "ast_hash": "8cca49c358a6cedefe79e5dd4465931e",
     "semantic_hash": ""
   },
   "src/components/Dialogue.tsx": {
-    "mtime": 1793578334.453877,
-    "seen": 1793578871.3214238,
+    "mtime": 1795952248.9470203,
+    "seen": 1796389678.914676,
     "ast_hash": "2e84800e5283490b1cb76c0f5d3f68d6",
     "semantic_hash": ""
   },
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "src/components/GateDialog.tsx": {
-    "mtime": 1793578334.4317236,
-    "seen": 1793578871.3214335,
-    "ast_hash": "f25cc0f997b76086e0f5e720940110f2",
+    "mtime": 1795952242.3355868,
+    "seen": 1796389678.9146867,
+    "ast_hash": "c0f6ece1cdc7c7750231c1a3a2b0c110",
     "semantic_hash": ""
   },
   "src/components/GoldDust.tsx": {
@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1793615209.2114174,
-    "seen": 1793636114.9028454,
-    "ast_hash": "0298dab669a97fd042be8c90fbf66e57",
+    "mtime": 1796389400.324039,
+    "seen": 1796389678.9147055,
+    "ast_hash": "a1770aa18ec80cfdef9a722a9b6c340c",
     "semantic_hash": ""
   },
   "src/components/LegalDocument.tsx": {
@@ -618,10 +618,10 @@
     "semantic_hash": "53051005287b54cccb1e1439dbf3546e"
   },
   "src/components/Markdown.tsx": {
-    "mtime": 1792728856.0985973,
-    "seen": 1793574983.8366466,
-    "ast_hash": "1ab2f25ec9ce084db2357b65efea3b08",
-    "semantic_hash": "1ab2f25ec9ce084db2357b65efea3b08"
+    "mtime": 1795952269.1632845,
+    "seen": 1796389678.9147236,
+    "ast_hash": "632454af4dfd8d90a76090a35d1253cf",
+    "semantic_hash": ""
   },
   "src/components/MemberLibrary.tsx": {
     "mtime": 1793600709.0041432,
@@ -635,17 +635,11 @@
     "ast_hash": "b51c9133ea7da403efb908591fa20f1a",
     "semantic_hash": ""
   },
-  "src/components/MembershipBanner.tsx": {
-    "mtime": 1793576500.0012624,
-    "seen": 1793577646.7653875,
-    "ast_hash": "c08b7764f8a647c859a3dcbebd057b24",
-    "semantic_hash": ""
-  },
   "src/components/PersonaCards.tsx": {
-    "mtime": 1793485526.0712378,
-    "seen": 1793574983.8366604,
-    "ast_hash": "14bfe0ba714e4004ffe6f96c06670b24",
-    "semantic_hash": "14bfe0ba714e4004ffe6f96c06670b24"
+    "mtime": 1796389283.6772406,
+    "seen": 1796389678.914749,
+    "ast_hash": "99e168a8324cc5d6d4cb10228a91fbe0",
+    "semantic_hash": ""
   },
   "src/components/PremiumShield.tsx": {
     "mtime": 1790972962.2336125,
@@ -696,9 +690,9 @@
     "semantic_hash": "8093c9b48abfc81ce07625b103ae7b4f"
   },
   "src/components/UtopiaHero.tsx": {
-    "mtime": 1793615220.880287,
-    "seen": 1793636114.9029322,
-    "ast_hash": "a3e0df800edc7326b947b38b227a5f51",
+    "mtime": 1796389483.805849,
+    "seen": 1796389678.9148054,
+    "ast_hash": "345138c370e2ad866f55e0e75ea889fa",
     "semantic_hash": ""
   },
   "src/components/ViewTransitions.tsx": {
@@ -708,9 +702,9 @@
     "semantic_hash": ""
   },
   "src/components/WisdomChat.tsx": {
-    "mtime": 1793578030.8376932,
-    "seen": 1793578871.3215327,
-    "ast_hash": "3011badd2503224c631308b4f9b7f049",
+    "mtime": 1796389336.5989554,
+    "seen": 1796389678.9148169,
+    "ast_hash": "b67da43d70b81463536e9f70fd02e378",
     "semantic_hash": ""
   },
   "src/components/admin/AdminGate.tsx": {
@@ -768,14 +762,14 @@
     "semantic_hash": ""
   },
   "src/components/journal/JournalApp.tsx": {
-    "mtime": 1793100127.556625,
-    "seen": 1793574983.8367298,
+    "mtime": 1795952248.9525692,
+    "seen": 1796389678.9148762,
     "ast_hash": "269f023a6217eb322fe3596fb042f135",
     "semantic_hash": "269f023a6217eb322fe3596fb042f135"
   },
   "src/components/journal/NoteDrawer.tsx": {
-    "mtime": 1793100127.5309684,
-    "seen": 1793574983.8367336,
+    "mtime": 1795952248.9525692,
+    "seen": 1796389678.9148815,
     "ast_hash": "59f582a13cfe96448944297e90dbe0cd",
     "semantic_hash": "59f582a13cfe96448944297e90dbe0cd"
   },
@@ -785,21 +779,15 @@
     "ast_hash": "9f739ade723f65ea786566c3ac9964a6",
     "semantic_hash": "9f739ade723f65ea786566c3ac9964a6"
   },
-  "src/components/lenses/PhilosopherLenses.tsx": {
-    "mtime": 1793576500.1032155,
-    "seen": 1793577646.7654665,
-    "ast_hash": "d3bdc0c73da0ad82bc10492178cddc2c",
+  "src/components/lenses/lensToken.ts": {
+    "mtime": 1796389167.0668538,
+    "seen": 1796389678.9148939,
+    "ast_hash": "0f11f7f4c50f03509292dd4c2da0d6f3",
     "semantic_hash": ""
   },
-  "src/components/lenses/lensToken.ts": {
-    "mtime": 1791998187.5289366,
-    "seen": 1793574983.8367426,
-    "ast_hash": "e940fb291b93629175b0967059f74b23",
-    "semantic_hash": "e940fb291b93629175b0967059f74b23"
-  },
   "src/components/quotes/QuotesApp.tsx": {
-    "mtime": 1793576500.1077342,
-    "seen": 1793577646.7654727,
+    "mtime": 1795952248.966796,
+    "seen": 1796389678.9148998,
     "ast_hash": "ec806b6c40f571eb1b9438ef2b5bd756",
     "semantic_hash": ""
   },
@@ -918,21 +906,21 @@
     "semantic_hash": "846b06e8eae5a5756495386be769cd80"
   },
   "src/lib/ai/personas.test.ts": {
-    "mtime": 1791056055.4045856,
-    "seen": 1793574983.8368106,
-    "ast_hash": "2f60bca54342ee0b041dfc2b0c5a2cab",
-    "semantic_hash": "2f60bca54342ee0b041dfc2b0c5a2cab"
+    "mtime": 1796389167.2466888,
+    "seen": 1796389678.9150229,
+    "ast_hash": "b226494a31043fb0f311e1b44eadd9aa",
+    "semantic_hash": ""
   },
   "src/lib/ai/personas.ts": {
-    "mtime": 1793579240.1398406,
-    "seen": 1793596651.468707,
-    "ast_hash": "e1010b685921320234d824711f488eda",
+    "mtime": 1796389153.1014128,
+    "seen": 1796389678.9150276,
+    "ast_hash": "7306a65a8ad31d77b363a822ee979b48",
     "semantic_hash": ""
   },
   "src/lib/ai/prompts.ts": {
-    "mtime": 1793578902.7450604,
-    "seen": 1793596651.4687102,
-    "ast_hash": "47ba48b78edd50990222769e83cefb8e",
+    "mtime": 1796389167.114012,
+    "seen": 1796389678.9150326,
+    "ast_hash": "e1d14579afba612bc2e0e586b85d55f3",
     "semantic_hash": ""
   },
   "src/lib/ai/providers/anthropic.ts": {
@@ -984,10 +972,10 @@
     "semantic_hash": "00c8cce6842b26b38294207ad2b0845f"
   },
   "src/lib/ai/settings.ts": {
-    "mtime": 1793398872.001971,
-    "seen": 1793574983.836854,
-    "ast_hash": "f40de2c6426802e70902156a2ec7c9b3",
-    "semantic_hash": "f40de2c6426802e70902156a2ec7c9b3"
+    "mtime": 1796389152.9560401,
+    "seen": 1796389678.9151196,
+    "ast_hash": "8a4bc5f9d3dec5aa3fae3dee617e84e3",
+    "semantic_hash": ""
   },
   "src/lib/ai/sse.ts": {
     "mtime": 1791054658.2022636,
@@ -1230,8 +1218,8 @@
     "semantic_hash": "3ab3efda4e9fc0c8bb09d82b08bfa699"
   },
   "src/lib/journal/store.ts": {
-    "mtime": 1793052920.151231,
-    "seen": 1793574983.8370209,
+    "mtime": 1795952248.9525692,
+    "seen": 1796389678.9154258,
     "ast_hash": "f3f9b3119f6305d20829dd7dba5741d1",
     "semantic_hash": "f3f9b3119f6305d20829dd7dba5741d1"
   },
@@ -1314,15 +1302,15 @@
     "semantic_hash": "8b1d1b97a7126fc2946885f6cf77bb8b"
   },
   "src/lib/quota.test.ts": {
-    "mtime": 1793578922.5132158,
-    "seen": 1793596651.468937,
-    "ast_hash": "8c537747a1ff2da714e654f1f8ce7f19",
+    "mtime": 1796389124.7712917,
+    "seen": 1796389678.9155047,
+    "ast_hash": "c48010c364d1172a6bbb9966e4467e71",
     "semantic_hash": ""
   },
   "src/lib/quota.ts": {
-    "mtime": 1793578030.8440056,
-    "seen": 1793578871.322034,
-    "ast_hash": "93c108ae582ba1688ed9ef049d79bead",
+    "mtime": 1796389124.4738834,
+    "seen": 1796389678.915511,
+    "ast_hash": "a03e30fbfcec7a4b28f062dd7488ab31",
     "semantic_hash": ""
   },
   "src/lib/quotes/card.ts": {
@@ -1518,10 +1506,10 @@
     "semantic_hash": "87dab60d44827c4c218c60136a40b314"
   },
   "wrangler.json": {
-    "mtime": 1792194075.542982,
-    "seen": 1793574983.8372328,
-    "ast_hash": "ce2be9073b978ec0e2b1ce1cf70036d3",
-    "semantic_hash": "ce2be9073b978ec0e2b1ce1cf70036d3"
+    "mtime": 1796389063.543444,
+    "seen": 1796389678.9157314,
+    "ast_hash": "a70f83631360816a470f381d24c6812f",
+    "semantic_hash": ""
   },
   "AUDIT-UI.md": {
     "mtime": 1791145886.5647244,
@@ -1548,9 +1536,9 @@
     "semantic_hash": ""
   },
   "PROJECT.md": {
-    "mtime": 1793608932.545084,
-    "seen": 1793615142.9383717,
-    "ast_hash": "369fd45b975c3c8bcb50ec3028bc5365",
+    "mtime": 1793636238.153383,
+    "seen": 1796389678.9157565,
+    "ast_hash": "1c2ef506db77fb8f2192e4760e260152",
     "semantic_hash": ""
   },
   "PROJECT_MAP.md": {
@@ -1763,12 +1751,6 @@
     "ast_hash": "95389d9405e4a49f4e668cc39884e3b8",
     "semantic_hash": ""
   },
-  "public/art/agora-dark.jpg": {
-    "mtime": 1791123239.0486658,
-    "seen": 1793574826.220256,
-    "ast_hash": "f14e5aad0d907637cc149ec5b09887ab",
-    "semantic_hash": ""
-  },
   "public/art/agora-light-1280.webp": {
     "mtime": 1793604830.991,
     "seen": 1793615142.938513,
@@ -1785,12 +1767,6 @@
     "mtime": 1793604830.435,
     "seen": 1793615142.9385185,
     "ast_hash": "82c461b390e2ac0513281b92a93dac2a",
-    "semantic_hash": ""
-  },
-  "public/art/agora-light.jpg": {
-    "mtime": 1791123239.0430477,
-    "seen": 1793574826.2202675,
-    "ast_hash": "e59d4bb021a31d736ff8877251f8226b",
     "semantic_hash": ""
   },
   "public/art/astrolabe-dark-1280.webp": {
@@ -1847,12 +1823,6 @@
     "ast_hash": "fd2631d8934bc8c4b6ba9ad93fb83db2",
     "semantic_hash": ""
   },
-  "public/art/cityscape-dark.jpg": {
-    "mtime": 1791123202.5062203,
-    "seen": 1793574826.2203,
-    "ast_hash": "49868b941f4fc5c8c2cff3fe874dfe31",
-    "semantic_hash": ""
-  },
   "public/art/cityscape-light-1280.webp": {
     "mtime": 1793604837.585,
     "seen": 1793615142.9385524,
@@ -1869,12 +1839,6 @@
     "mtime": 1793604836.763,
     "seen": 1793615142.9385576,
     "ast_hash": "df68ba11ea605bb4847ad35f92d52e23",
-    "semantic_hash": ""
-  },
-  "public/art/cityscape-light.jpg": {
-    "mtime": 1791123239.0527284,
-    "seen": 1793574826.2203126,
-    "ast_hash": "6424cfd4bdb8f55e3e1a1732f965b50d",
     "semantic_hash": ""
   },
   "public/art/colonnade-dark-1280.webp": {
@@ -1895,12 +1859,6 @@
     "ast_hash": "029a1c7b08f413f534d0533725e70ca4",
     "semantic_hash": ""
   },
-  "public/art/colonnade-dark.jpg": {
-    "mtime": 1791123202.4354887,
-    "seen": 1793574826.2203252,
-    "ast_hash": "e74002ad7a5772e8f7d282ee75bf07f2",
-    "semantic_hash": ""
-  },
   "public/art/colonnade-light-1280.webp": {
     "mtime": 1793604818.974,
     "seen": 1793615142.9385748,
@@ -1919,12 +1877,6 @@
     "ast_hash": "afdf2a93df3a1bc4637ba5332a5c9cd0",
     "semantic_hash": ""
   },
-  "public/art/colonnade-light.jpg": {
-    "mtime": 1791123202.4055424,
-    "seen": 1793574826.2203374,
-    "ast_hash": "46b9c02cd388158271a475a4c53f430a",
-    "semantic_hash": ""
-  },
   "public/art/gate-dark-1280.webp": {
     "mtime": 1793604822.201,
     "seen": 1793615142.938586,
@@ -1935,12 +1887,6 @@
     "mtime": 1793604821.698,
     "seen": 1793615142.9385886,
     "ast_hash": "2578bacbf046f6cee87cf310cbdfb60e",
-    "semantic_hash": ""
-  },
-  "public/art/gate-dark.jpg": {
-    "mtime": 1791123202.5404024,
-    "seen": 1793574826.220347,
-    "ast_hash": "cf79ee81b9902b392c7773e8b60453cb",
     "semantic_hash": ""
   },
   "public/art/gate-light-1280.webp": {
@@ -1955,12 +1901,6 @@
     "ast_hash": "4bdb2dcf3bc40306cb5f0fa53ef8e989",
     "semantic_hash": ""
   },
-  "public/art/gate-light.jpg": {
-    "mtime": 1791123202.3407207,
-    "seen": 1793574826.2203557,
-    "ast_hash": "2b20b636b86d377b8d1a81755fd4a8a0",
-    "semantic_hash": ""
-  },
   "public/art/hourglass-dark-1280.webp": {
     "mtime": 1793604825.438,
     "seen": 1793615142.9386032,
@@ -1973,12 +1913,6 @@
     "ast_hash": "55553f7193c1d0874f5d9d08aea50a61",
     "semantic_hash": ""
   },
-  "public/art/hourglass-dark.jpg": {
-    "mtime": 1791123239.0363476,
-    "seen": 1793574826.220365,
-    "ast_hash": "2c7096859ceab927f5541104d25d67aa",
-    "semantic_hash": ""
-  },
   "public/art/hourglass-light-1280.webp": {
     "mtime": 1793604826.856,
     "seen": 1793615142.9386115,
@@ -1989,12 +1923,6 @@
     "mtime": 1793604826.364,
     "seen": 1793615142.9386144,
     "ast_hash": "8c29849e645d9ff66dddb0449a3e40b1",
-    "semantic_hash": ""
-  },
-  "public/art/hourglass-light.jpg": {
-    "mtime": 1791123239.0304916,
-    "seen": 1793574826.2203743,
-    "ast_hash": "d2d384b2c619c32718b452e795d96bef",
     "semantic_hash": ""
   },
   "public/favicon/android-chrome-192x192.png": {
@@ -2183,18 +2111,6 @@
     "ast_hash": "3323fa56267f3add85c5f71a328fdc46",
     "semantic_hash": ""
   },
-  "public/images/hero/stoa-day.svg": {
-    "mtime": 1793576166.0332716,
-    "seen": 1793576498.4067616,
-    "ast_hash": "0d99898b427ea732bcb1f91d6e3de689",
-    "semantic_hash": ""
-  },
-  "public/images/hero/stoa-night.svg": {
-    "mtime": 1793576166.034711,
-    "seen": 1793576498.4067674,
-    "ast_hash": "62850b21da8286640e681ad4a3d00a90",
-    "semantic_hash": ""
-  },
   "scripts/lib/firebase-aliases.mjs": {
     "mtime": 1793576635.1800275,
     "seen": 1793577646.7651474,
@@ -2345,10 +2261,58 @@
     "ast_hash": "d7663388b4985ebe7e10caef8afa09ef",
     "semantic_hash": ""
   },
+  "public/images/philosophers/al-ghazali-160.webp": {
+    "mtime": 1796389259.474,
+    "seen": 1796389678.9162662,
+    "ast_hash": "55d608df74e2bc35c614d765ec1b4688",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali-320.webp": {
+    "mtime": 1796389259.692,
+    "seen": 1796389678.916272,
+    "ast_hash": "acbf8b5a1d5cb1dc140d9c27cf076cf6",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali-480.webp": {
+    "mtime": 1796389260.159,
+    "seen": 1796389678.9162767,
+    "ast_hash": "2e3bad09c728cdc23207096bd3b8f04b",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali.webp": {
+    "mtime": 1796389259.457,
+    "seen": 1796389678.916281,
+    "ast_hash": "9858a8fdd3460237487a639d29221a55",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-160.webp": {
+    "mtime": 1796389258.266,
+    "seen": 1796389678.9162858,
+    "ast_hash": "81f9dff587ddcac81540ae1920a3ab79",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-320.webp": {
+    "mtime": 1796389258.587,
+    "seen": 1796389678.91629,
+    "ast_hash": "231aa3d174b3ed697dff432d35299ff1",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-480.webp": {
+    "mtime": 1796389258.89,
+    "seen": 1796389678.916295,
+    "ast_hash": "c45925ac00ca76bef3aaa7ec09b45858",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius.webp": {
+    "mtime": 1796389258.207,
+    "seen": 1796389678.9162996,
+    "ast_hash": "362d388add273b4f2fb71e9bf0966390",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1793406701.5985389,
-    "seen": 1793575136.3054535,
-    "ast_hash": "8d1449a4e1a328b66d2a3cdfb470bcce",
+    "mtime": 1796389560.5601313,
+    "seen": 1796389678.9163811,
+    "ast_hash": "9c3fe1bb82d6617b2f71fe36a595dc65",
     "semantic_hash": ""
   }
 }

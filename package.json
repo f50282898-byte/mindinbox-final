@@ -71,15 +71,12 @@
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.35",
     "firebase-tools": "^13.35.1",
-    "next-pwa": "^5.6.0",
     "postcss": "^8.5.30",
-    "rclone.js": "0.6.6",
     "sharp": "^0.35.5",
     "tailwindcss": "^3.4.4",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^2.0.5",
-    "workbox-build": "^7.1.0",
     "wrangler": "4.148.0"
   }
 }

@@ -6,12 +6,16 @@ import { useRouter } from "next/navigation";
 import {
   Check,
   Copy,
+  History,
   MessageSquarePlus,
+  PanelRightClose,
+  PanelRightOpen,
   Quote,
   RefreshCw,
   Trash2,
   Sparkles,
   BookOpen,
+  X,
 } from "lucide-react";
 import { GateDialog } from "@/components/GateDialog";
 import { BottomSheet } from "@/components/BottomSheet";
@@ -19,7 +23,8 @@ import { Markdown, markdownToText } from "@/components/Markdown";
 import { PersonaCards } from "@/components/PersonaCards";
 import { QuotaMeter } from "@/components/QuotaMeter";
 import { recentWisdomTurns } from "@/lib/ai/recent-wisdom-turns";
-import { getPersona } from "@/lib/ai/personas";
+import { getPersona, PERSONAS } from "@/lib/ai/personas";
+import { AI_DISCLOSURE_AR } from "@/lib/ai/prompts";
 import {
   deleteRemote,
   renameRemote,
@@ -35,20 +40,13 @@ import { useJournal } from "@/lib/journal/store";
 import { sanitizeContent, sanitizeTitle } from "@/lib/security/sanitize";
 
 /**
- * /wisdom — ask one philosopher.
+ * /wisdom — Multi-conversation philosophical AI workspace.
  *
- * Rebuilt as an "Interactive Wisdom Document":
- *  - each assistant reply carries its own header (icon + philosopher name)
- *  - generated text renders with loose paragraphs, amber-emphasised focus lines,
- *    and block quotes in a luminous side frame
- *  - a toolbar under every reply (copy / save to journal / regenerate)
- *  - quick prompt chips above the composer to start the dialogue
- *
- * Order of concerns, deliberately:
- *  1. render the conversation (local, instant)
- *  2. stream the reply token-by-token via Edge SSE
- *  3. persist locally as it streams, so a dropped connection loses nothing
- *  4. sync to Firestore when signed in
+ * Features:
+ *  - Persistent multi-thread sidebar on desktop + slide-over drawer on mobile
+ *    for both guests and signed-in members (local-first + Firestore sync).
+ *  - Compact 6-philosopher switcher with circular pencil-sketch avatars.
+ *  - Letter-styled streaming replies with philosopher closing spirit & toolbar.
  */
 
 const OPENING_QUESTIONS = [
@@ -99,6 +97,8 @@ export function WisdomChat() {
   const [online, setOnline] = useState(true);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
   const [bottomSheetOpen, setBottomSheetOpen] = useState(false);
   const [bottomSheetContent, setBottomSheetContent] = useState<{
     title: string;
@@ -278,15 +278,15 @@ export function WisdomChat() {
     if (!p && !q) return;
     handledInitialQueryRef.current = true;
 
-    const persona = getPersona(p);
+    const chosen = getPersona(p);
     const questionText = (q ?? "").trim();
     if (questionText) {
-      const conv = createConversation(persona.id, questionText);
+      const conv = createConversation(chosen.id, questionText);
       setActive(conv.id);
       window.history.replaceState({}, "", "/wisdom");
       void send(questionText, { conversation: conv });
     } else if (p) {
-      const conv = createConversation(persona.id, persona.nameAr);
+      const conv = createConversation(chosen.id, chosen.nameAr);
       setActive(conv.id);
       window.history.replaceState({}, "", "/wisdom");
     }
@@ -312,7 +312,6 @@ export function WisdomChat() {
     void conversation;
   }
 
-  /** Save an assistant reply as a note in the bento workspace and open it. */
   async function saveToNote(content: string) {
     try {
       const clean = sanitizeContent(content);
@@ -339,21 +338,34 @@ export function WisdomChat() {
   const gateOpen = useAppStore((s) => s.gateOpen);
   const closeGate = useAppStore((s) => s.closeGate);
 
+  const handleRenameCommit = (id: string) => {
+    renameConversation(id, renameValue);
+    if (uid) void renameRemote(uid, id, renameValue);
+    setRenaming(null);
+  };
+
+  const handleDeleteConversation = (c: Conversation) => {
+    removeConversation(c.id);
+    if (uid) void deleteRemote(uid, c.id);
+  };
+
   /* ═══ Empty state ═══════════════════════════════════════════════════════════════════════════════════ */
   if (!active) {
     return (
-      <div className="mx-auto w-full max-w-2xl px-5 py-10">
-        <header className="mb-8">
-          <h1 className="display-arabic text-2xl font-bold text-ink-1">اسأل الحكيم</h1>
-          <p className="display-latin mt-1 text-xs tracking-[0.25em] text-ink-3">
-            ASK THE WISE
+      <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+        <header className="mb-8 text-start">
+          <p className="display-latin text-[11px] tracking-[0.28em] text-gold-muted uppercase">
+            ASK THE WISE · SANCTUARY DIALOGUE
           </p>
-          <p className="display-arabic mt-4 leading-loose text-ink-3">
-            اختر من يمينك، ثم اسأل. لن أُجيبك بما تريد سماعه، بل بما يحتمل أن تحتاجه.
+          <h1 className="display-arabic mt-1.5 text-3xl sm:text-4xl font-bold text-ink-1 tracking-tight">
+            اسأل الحكيم
+          </h1>
+          <p className="display-arabic mt-3 text-base leading-relaxed text-ink-2 max-w-2xl">
+            اختر فيلسوفاً تفتح معه رسالةً هادئة، أو انتقل بين محادثاتك السابقة. لكل حوارٍ صوته المستقل وذاكرته الخاصة.
           </p>
         </header>
 
-        <h2 className="display-arabic mb-3 text-sm font-semibold text-gold-light">
+        <h2 className="display-arabic mb-3 text-sm font-semibold tracking-wide text-gold-light">
           اختر فيلسوفك
         </h2>
         <PersonaCards
@@ -363,10 +375,10 @@ export function WisdomChat() {
           }}
         />
 
-        <h2 className="display-arabic mb-3 mt-8 text-sm font-semibold text-gold-light">
+        <h2 className="display-arabic mb-3 mt-9 text-sm font-semibold tracking-wide text-gold-light">
           أو ابدأ من هنا
         </h2>
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-2.5">
           {OPENING_QUESTIONS.map((q) => (
             <li key={q}>
               <button
@@ -374,9 +386,9 @@ export function WisdomChat() {
                 onClick={() => {
                   const c = createConversation(personaId);
                   setActive(c.id);
-                  void send(q);
+                  void send(q, { conversation: c });
                 }}
-                className="glass w-full px-4 py-3 text-start text-[0.9rem] leading-relaxed text-ink-1 transition-colors hover:border-gold/40 hover:text-ink-1"
+                className="glass w-full min-h-[48px] rounded-2xl px-5 py-3.5 text-start text-[0.95rem] leading-relaxed text-ink-1 transition-all duration-200 hover:border-gold/45 hover:bg-gold/[0.04] active:scale-[0.99]"
               >
                 {q}
               </button>
@@ -396,249 +408,447 @@ export function WisdomChat() {
               setRenameValue(title);
             }}
             onRenameChange={setRenameValue}
-            onRenameCommit={(id) => {
-              renameConversation(id, renameValue);
-              if (uid) void renameRemote(uid, id, renameValue);
-              setRenaming(null);
-            }}
-            onDelete={(c) => {
-              removeConversation(c.id);
-              if (uid) void deleteRemote(uid, c.id);
-            }}
+            onRenameCommit={handleRenameCommit}
+            onDelete={handleDeleteConversation}
           />
         )}
 
-        <GateDialog open={gateOpen} onClose={closeGate} />
+        <GateDialog open={gateOpen} onClose={closeGate} remaining={attemptsLeft} />
       </div>
     );
   }
 
-  /* ═══ Transcript ═══════════════════════════════════════════════════════════════════════════════════════════ */
+  /* ═══ Multi-conversation AI Workspace ═══════════════════════════════════════════════════════════════ */
   return (
-    <div className="flex min-h-[calc(100dvh-5rem)] flex-col">
-      <Header
-        persona={persona}
-        conversation={active}
-        uid={uid}
-        renaming={renaming}
-        renameValue={renameValue}
-        onStartRename={() => {
-          setRenaming(active.id);
-          setRenameValue(active.title);
-        }}
-        onRenameChange={setRenameValue}
-        onRenameCommit={() => {
-          renameConversation(active.id, renameValue);
-          if (uid) void renameRemote(uid, active.id, renameValue);
-          setRenaming(null);
-        }}
-        onNew={() => setActive(null)}
-        onChangePersona={(id) => {
-          setActive(createConversation(id).id);
-        }}
-      />
+    <div className="mx-auto flex min-h-[calc(100dvh-5rem)] w-full max-w-7xl">
+      {/* Desktop Multi-Conversation Sidebar */}
+      {sidebarOpen && (
+        <aside
+          aria-label="سجل المحادثات"
+          className="hidden lg:flex w-72 shrink-0 flex-col border-e border-hairline bg-surface-1/70 backdrop-blur-xl"
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-hairline px-3.5 py-3">
+            <button
+              type="button"
+              onClick={() => setActive(createConversation(personaId).id)}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-3 py-2.5 text-xs font-semibold text-gold-light transition-colors hover:bg-gold/15 min-h-[44px]"
+            >
+              <MessageSquarePlus className="size-4" aria-hidden="true" />
+              <span>محادثة جديدة</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              aria-label="طي القائمة الجانبية"
+              className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-hairline text-ink-3 transition-colors hover:border-gold/40 hover:text-ink-1"
+            >
+              <PanelRightClose className="size-4" aria-hidden="true" />
+            </button>
+          </div>
 
-      <div
-        ref={transcriptRef}
-        data-streaming={status === "streaming" ? "1" : "0"}
-        data-bubbles={active.messages.length}
-        className="mx-auto w-full max-w-2xl flex-1 overflow-y-auto px-4 pb-4"
-      >
-        <ul className="flex flex-col gap-6 pt-4">
-          {active.messages.map((message) => {
-            const isUser = message.role === "user";
-            return (
-              <li
-                key={message.id}
-                className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
-              >
-                {/* User message */}
-                {isUser && (
-                  <div
-                    dir="auto"
-                    className="max-w-[86%] rounded-2xl px-4 py-3 text-[0.95rem] leading-relaxed bg-gold/5 border border-gold/20 text-ink-1 sm:max-w-[80%]"
-                  >
-                    <Markdown text={message.content} />
-                  </div>
-                )}
-
-                {/* Assistant message — royal manuscript card */}
-                {!isUser && (
-                  <article className="flex flex-col gap-2 mb-1 ps-1">
-                    {/* Card header: gold mark, philosopher name and epithet. */}
-                    <div className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="size-6 shrink-0 text-gold-light"
-                      >
-                        {persona.symbol}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <span className="display-arabic font-bold text-gold-light">
-                          {persona.nameAr}
-                        </span>
-                        <span className="display-latin mt-0.5 text-[10px] tracking-[0.18em] text-ink-2">
-                          {persona.nameEn ?? "Philosopher"}
-                        </span>
-                        <span className="display-arabic mt-0.5 text-[11px] text-ink-2">
-                          {persona.epithetAr}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Card body — a page from a modern royal manuscript. */}
-                    <div
-                      dir="auto"
-                      className={`bg-surface-solid border border-gold/20 shadow-2xl rounded-3xl p-5 sm:p-6 text-ink-1`}
-                    >
-                      {message.content.trim().length > 0 ? (
-                        <div className="text-[1rem] leading-[2]">
-                          <Markdown text={message.content} />
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-2 text-ink-3">
-                          <Sparkles className="size-4 animate-pulse text-gold-light" />
-                          <span className="display-arabic text-sm leading-relaxed">
-                            الحكيم يصوغ الفكرة…
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {message.complete && (
-                      <ResponseToolbar
-                        content={message.content}
-                        copied={copiedId === message.id}
-                        busy={status === "streaming"}
-                        onCopy={() => void copyMessage(message.id, message.content)}
-                        onRegenerate={() => {
-                          const index = active.messages.findIndex(
-                            (m) => m.id === message.id
-                          );
-                          const prior = active.messages
-                            .slice(0, index)
-                            .reverse()
-                            .find((m) => m.role === "user");
-                          if (prior) {
-                            void send(prior.content, { replaceMessageId: message.id });
-                          }
-                        }}
-                        onSave={() => void saveToJournal(active, message.content)}
-                        onSaveToNote={() => void saveToNote(message.content)}
-                      />
-                    )}
-                  </article>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <div ref={bottomRef} />
-      </div>
-
-      {/* Composer — sticky bottom */}
-      <div
-        className="wisdom-composer sticky z-20 border-t border-gold/20 bg-surface-solid px-4 py-3 backdrop-blur-xl"
-        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-      >
-        <div className="mx-auto w-full max-w-2xl">
-          <QuotaMeter
-            remaining={attemptsLeft}
-            isMember={isMember}
-            loading={authState === "loading"}
-          />
-
-          {error && (
-            <p role="alert" className="display-arabic mt-2 text-center text-xs text-gold-light">
-              {error}
+          {/* Quick start with any philosopher */}
+          <div className="border-b border-hairline px-3 py-2.5">
+            <p className="mb-2 text-[10px] font-semibold tracking-wider text-ink-3 uppercase">
+              حوار جديد مع
             </p>
-          )}
-          {notice && (
-            <p role="status" className="display-arabic mt-2 text-center text-xs text-ink-3">
-              {notice}
-            </p>
-          )}
-          {!online && (
-            <p role="status" className="display-arabic mt-2 text-center text-xs text-gold-light">
-              لا يوجد اتصال. ما تكتبه يُحفظ على جهازك.
-            </p>
-          )}
-
-          {/* Quick prompts when composer is empty */}
-          {!draft && status === "idle" && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              <p className="mr-2 text-[10px] tracking-[0.2em] text-ink-3 uppercase font-medium">
-                اقتراحات سريعة
-              </p>
-              {QUICK_PROMPTS.map((prompt) => (
+            <div className="flex flex-wrap gap-1.5">
+              {PERSONAS.map((p) => (
                 <button
-                  key={prompt}
+                  key={p.id}
                   type="button"
-                  onClick={() => {
-                    void send(prompt);
-                  }}
-                  className="px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-[11px] text-ink-2 transition-colors hover:border-gold/40 hover:text-gold-light"
+                  onClick={() => setActive(createConversation(p.id).id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-colors min-h-[34px] ${
+                    p.id === personaId
+                      ? "border-gold/50 bg-gold/10 text-gold-light"
+                      : "border-hairline bg-surface-solid/60 text-ink-2 hover:border-gold/35 hover:text-ink-1"
+                  }`}
                 >
-                  {prompt}
+                  <span aria-hidden="true">{p.symbol}</span>
+                  <span>{p.nameAr}</span>
                 </button>
               ))}
             </div>
-          )}
+          </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void send();
-            }}
-            className="mt-3 flex items-end gap-2"
-          >
-            <label htmlFor="wisdom-input" className="sr-only">
-              اسأل الحكيم
-            </label>
-            <textarea maxLength={4000}
-              id="wisdom-input"
-              ref={inputRef}
-              rows={1}
-              dir="auto"
-              value={draft}
-              disabled={status === "streaming"}
-              onChange={(e) => {
-                setDraft(e.target.value);
-                e.target.style.height = "auto";
-                e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  void send();
-                }
-              }}
-              placeholder="اطرح سؤالك…"
-              className="field max-h-40 flex-1 resize-none py-3 disabled:opacity-50"
+          <div className="flex-1 overflow-y-auto p-2.5">
+            <p className="px-2 pb-1.5 text-[10px] font-semibold tracking-wider text-ink-3 uppercase">
+              المحادثات ({conversations.length})
+            </p>
+            <ul className="flex flex-col gap-1">
+              {conversations.map((c) => {
+                const cp = getPersona(c.personaId);
+                const isSelected = c.id === active.id;
+                return (
+                  <li
+                    key={c.id}
+                    className={`group flex items-center gap-1.5 rounded-xl px-2 py-1.5 transition-colors ${
+                      isSelected
+                        ? "bg-gold/12 border border-gold/30"
+                        : "border border-transparent hover:bg-surface-2"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActive(c.id)}
+                      className="flex min-w-0 flex-1 items-center gap-2.5 py-1 text-start min-h-[36px]"
+                    >
+                      <img
+                        src={`/images/philosophers/${cp.id}-160.webp`}
+                        alt=""
+                        width={26}
+                        height={26}
+                        className="size-6.5 shrink-0 rounded-full border border-gold/30 object-cover"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className={`display-arabic block truncate text-xs font-medium ${isSelected ? "text-ink-1" : "text-ink-2"}`}>
+                          {c.title}
+                        </span>
+                        <span className="block truncate text-[10px] text-ink-3">
+                          {cp.nameAr}
+                        </span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteConversation(c)}
+                      aria-label={`احذف المحادثة ${c.title}`}
+                      className="flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-3 opacity-60 transition-opacity hover:text-gold-light group-hover:opacity-100"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </aside>
+      )}
+
+      {/* Main Conversation Column */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header
+          persona={persona}
+          conversation={active}
+          sidebarOpen={sidebarOpen}
+          onToggleSidebar={() => setSidebarOpen((v) => !v)}
+          onOpenMobileHistory={() => setMobileHistoryOpen(true)}
+          conversationCount={conversations.length}
+          renaming={renaming}
+          renameValue={renameValue}
+          onStartRename={() => {
+            setRenaming(active.id);
+            setRenameValue(active.title);
+          }}
+          onRenameChange={setRenameValue}
+          onRenameCommit={() => handleRenameCommit(active.id)}
+          onNew={() => setActive(null)}
+          onChangePersona={(id) => {
+            setActive(createConversation(id).id);
+          }}
+        />
+
+        <div
+          ref={transcriptRef}
+          data-streaming={status === "streaming" ? "1" : "0"}
+          data-bubbles={active.messages.length}
+          className="mx-auto w-full max-w-3xl flex-1 overflow-y-auto px-4 pb-6"
+        >
+          <ul className="flex flex-col gap-6 pt-5">
+            {active.messages.map((message) => {
+              const isUser = message.role === "user";
+              const msgPersona = getPersona(message.personaId ?? active.personaId);
+              const hasSignature =
+                message.content.includes(msgPersona.nameAr) &&
+                /(?:—|-|بقلم|من روح)\s*[^\n]*$/.test(message.content.trim());
+
+              return (
+                <li
+                  key={message.id}
+                  className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
+                >
+                  {/* User message */}
+                  {isUser && (
+                    <div
+                      dir="auto"
+                      className="max-w-[86%] sm:max-w-[78%] rounded-2xl px-5 py-3.5 text-[0.95rem] leading-relaxed bg-surface-2 border border-hairline text-ink-1 shadow-glass-subtle"
+                    >
+                      <Markdown text={message.content} />
+                    </div>
+                  )}
+
+                  {/* Assistant message — Philosophical Letter */}
+                  {!isUser && (
+                    <article className="flex flex-col gap-2.5 mb-2 w-full">
+                      <div className="flex items-center gap-2.5 px-1">
+                        <img
+                          src={`/images/philosophers/${msgPersona.id}-160.webp`}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="size-7 shrink-0 rounded-full border border-gold/40 object-cover"
+                        />
+                        <div className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2">
+                          <span className="display-arabic font-bold text-gold-light text-sm">
+                            {msgPersona.nameAr}
+                          </span>
+                          <span className="display-latin text-[10px] tracking-widest text-ink-3 uppercase">
+                            {msgPersona.nameEn}
+                          </span>
+                          <span className="display-arabic text-[11px] text-ink-3">
+                            · {msgPersona.epithetAr}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div
+                        dir="auto"
+                        data-testid="wisdom-response"
+                        className="gold-frame rounded-3xl p-5 sm:p-7 text-ink-1 bg-surface-solid border border-gold/25 shadow-xl backdrop-blur-xl"
+                      >
+                        {message.content.trim().length > 0 ? (
+                          <div className="text-[1rem] leading-[2]">
+                            <Markdown text={message.content} />
+                            {message.complete && !hasSignature && (
+                              <p className="display-arabic mt-4 border-t border-hairline pt-3 text-xs text-gold-muted">
+                                <span aria-hidden="true">{msgPersona.symbol} </span>
+                                — من روح {msgPersona.nameAr}
+                              </p>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2.5 text-ink-3 py-1">
+                            <Sparkles className="size-4 animate-pulse text-gold" />
+                            <span className="display-arabic text-sm leading-relaxed text-ink-2">
+                              {msgPersona.nameAr} يخطّ رسالته…
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      {message.complete && (
+                        <ResponseToolbar
+                          content={message.content}
+                          copied={copiedId === message.id}
+                          busy={status === "streaming"}
+                          onCopy={() => void copyMessage(message.id, message.content)}
+                          onRegenerate={() => {
+                            const index = active.messages.findIndex(
+                              (m) => m.id === message.id
+                            );
+                            const prior = active.messages
+                              .slice(0, index)
+                              .reverse()
+                              .find((m) => m.role === "user");
+                            if (prior) {
+                              void send(prior.content, { replaceMessageId: message.id });
+                            }
+                          }}
+                          onSave={() => void saveToJournal(active, message.content)}
+                          onSaveToNote={() => void saveToNote(message.content)}
+                        />
+                      )}
+                    </article>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <div ref={bottomRef} />
+        </div>
+
+        {/* Composer — sticky bottom */}
+        <div
+          className="wisdom-composer sticky bottom-0 z-20 border-t border-hairline bg-surface-solid/95 px-4 py-3.5 backdrop-blur-2xl shadow-[0_-8px_32px_rgba(0,0,0,0.08)]"
+          style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+        >
+          <div className="mx-auto w-full max-w-3xl">
+            <QuotaMeter
+              remaining={attemptsLeft}
+              isMember={isMember}
+              loading={authState === "loading"}
             />
-            <button
-              type="submit"
-              disabled={status === "streaming" || !draft.trim()}
-              aria-label="أرسل"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-black transition-transform duration-300 hover:scale-105 disabled:opacity-35 disabled:cursor-not-allowed"
-            >
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden="true">
-                <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </form>
 
-          {exhausted && (
-            <button type="button" onClick={openGate} className="mt-3 w-full py-3 btn-gold">
-              <span>أنشئ حساباً — 14 يوماً بلا حدود</span>
-            </button>
-          )}
+            {error && (
+              <p role="alert" className="display-arabic mt-2 text-center text-xs text-gold-light">
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p role="status" className="display-arabic mt-2 text-center text-xs text-ink-3">
+                {notice}
+              </p>
+            )}
+            {!online && (
+              <p role="status" className="display-arabic mt-2 text-center text-xs text-gold-light">
+                لا يوجد اتصال. ما تكتبه يُحفظ على جهازك.
+              </p>
+            )}
+
+            {/* Quick prompts when composer is empty */}
+            {!draft && status === "idle" && active.messages.length === 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <p className="me-1 text-[10px] tracking-[0.18em] text-ink-3 uppercase font-medium">
+                  اقتراحات
+                </p>
+                {QUICK_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => {
+                      void send(prompt);
+                    }}
+                    className="min-h-[44px] px-3.5 py-2 rounded-full border border-hairline bg-surface-1 text-xs text-ink-2 transition-all duration-200 hover:border-gold/45 hover:text-gold-light hover:bg-gold/[0.05]"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void send();
+              }}
+              className="mt-3 flex items-end gap-2"
+            >
+              <label htmlFor="wisdom-input" className="sr-only">
+                اسأل الحكيم
+              </label>
+              <textarea
+                maxLength={4000}
+                id="wisdom-input"
+                data-testid="wisdom-input"
+                ref={inputRef}
+                rows={1}
+                dir="auto"
+                value={draft}
+                disabled={status === "streaming"}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  e.target.style.height = "auto";
+                  e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void send();
+                  }
+                }}
+                placeholder={`اكتب رسالتك إلى ${persona.nameAr}…`}
+                className="field max-h-40 flex-1 resize-none py-3.5 text-[0.95rem] leading-relaxed disabled:opacity-50 min-h-[44px]"
+              />
+              <button
+                type="submit"
+                data-testid="wisdom-send"
+                disabled={status === "streaming" || !draft.trim()}
+                aria-label="أرسل"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-black shadow-md transition-transform duration-300 hover:scale-105 active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed min-h-[44px] min-w-[44px]"
+              >
+                <span className="sr-only">أرسل</span>
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden="true">
+                  <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </form>
+
+            <p className="mt-2 text-center text-[11px] text-ink-3">
+              {AI_DISCLOSURE_AR}
+            </p>
+
+            {exhausted && (
+              <button type="button" onClick={openGate} className="mt-3 w-full py-3 btn-gold">
+                <span>أنشئ حساباً — 14 يوماً بلا حدود</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
+      {/* Mobile Conversations Slide-Over Drawer */}
+      {mobileHistoryOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="سجل المحادثات"
+          className="fixed inset-0 z-50 flex lg:hidden"
+        >
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setMobileHistoryOpen(false)}
+          />
+          <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col border-e border-hairline bg-surface-solid p-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-hairline pb-3">
+              <h2 className="display-arabic text-sm font-bold text-gold-light">
+                محادثاتك ({conversations.length})
+              </h2>
+              <button
+                type="button"
+                onClick={() => setMobileHistoryOpen(false)}
+                aria-label="إغلاق"
+                className="flex size-10 items-center justify-center rounded-full border border-hairline text-ink-3 hover:text-ink-1"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setActive(createConversation(personaId).id);
+                setMobileHistoryOpen(false);
+              }}
+              className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-4 py-2.5 text-xs font-semibold text-gold-light min-h-[44px]"
+            >
+              <MessageSquarePlus className="size-4" />
+              <span>محادثة جديدة</span>
+            </button>
+            <ul className="mt-3 flex flex-1 flex-col gap-1.5 overflow-y-auto">
+              {conversations.map((c) => {
+                const cp = getPersona(c.personaId);
+                return (
+                  <li key={c.id} className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActive(c.id);
+                        setMobileHistoryOpen(false);
+                      }}
+                      className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-3 py-2 text-start min-h-[44px] ${
+                        c.id === active.id
+                          ? "bg-gold/12 border border-gold/30 text-ink-1"
+                          : "text-ink-2 hover:bg-surface-2"
+                      }`}
+                    >
+                      <img
+                        src={`/images/philosophers/${cp.id}-160.webp`}
+                        alt=""
+                        width={26}
+                        height={26}
+                        className="size-6 shrink-0 rounded-full object-cover"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-xs font-medium">{c.title}</span>
+                        <span className="block truncate text-[10px] text-ink-3">{cp.nameAr}</span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteConversation(c)}
+                      aria-label={`احذف ${c.title}`}
+                      className="flex size-10 shrink-0 items-center justify-center rounded-lg text-ink-3 hover:text-gold-light"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      )}
+
       <GateDialog open={gateOpen} onClose={closeGate} remaining={attemptsLeft} />
 
-      {/* Bottom Sheet على الهاتف — عرض الملاحظة المحفوظة */}
       <BottomSheet
         open={bottomSheetOpen}
         onClose={() => setBottomSheetOpen(false)}
@@ -646,7 +856,7 @@ export function WisdomChat() {
         headerIcon={<BookOpen className="size-5" />}
       >
         <div className="flex flex-col gap-4">
-          <div className="bg-white/[0.03] rounded-xl p-4 border border-white/5">
+          <div className="bg-surface-1 rounded-xl p-4 border border-hairline">
             <h4 className="display-arabic font-bold text-ink-1 text-sm mb-1">
               {bottomSheetContent?.title}
             </h4>
@@ -654,7 +864,7 @@ export function WisdomChat() {
               {bottomSheetContent?.content}
             </p>
           </div>
-          <div className="flex items-center justify-end gap-2 pt-4 border-t border-white/5">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t border-hairline">
             <button
               type="button"
               onClick={() => {
@@ -674,7 +884,7 @@ export function WisdomChat() {
 
 /**
  * Toolbar under every completed assistant reply:
- * Copy • Save to journal • Regenerate
+ * Copy • Save to tracker • Save to journal • Regenerate • Quote link
  */
 function ResponseToolbar({
   content,
@@ -696,21 +906,21 @@ function ResponseToolbar({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-2 flex items-center gap-1 ps-1">
+    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 ps-1">
       <ActionButton label={copied ? "نُسخ" : "نسخ الرد"} onClick={onCopy} active={copied}>
-        {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+        {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
       </ActionButton>
 
       <ActionButton label="احفظ في المفكرة" onClick={onSave}>
-        <BookOpen className="size-3" />
+        <BookOpen className="size-3.5" />
       </ActionButton>
 
       <ActionButton label="احفظ كملاحظة في المفكرة" onClick={onSaveToNote}>
-        <Sparkles className="size-3" />
+        <Sparkles className="size-3.5" />
       </ActionButton>
 
       <ActionButton label="إعادة الصياغة" onClick={onRegenerate} disabled={busy}>
-        <RefreshCw className="size-3" />
+        <RefreshCw className="size-3.5" />
       </ActionButton>
 
       <ActionButton
@@ -718,20 +928,19 @@ function ResponseToolbar({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <Quote className="size-3" />
+        <Quote className="size-3.5" />
       </ActionButton>
 
       {open && (
-        <span className="display-arabic flex items-center gap-1.5 text-[0.7rem] text-ink-3">
-          <span className="max-w-[16rem] truncate">{content.slice(0, 40)}…</span>
+        <span className="display-arabic flex items-center gap-1.5 text-[0.75rem] text-ink-3">
+          <span className="max-w-[14rem] truncate">{content.slice(0, 40)}…</span>
           <Link
             href="/quotes"
-            className="text-gold-light underline underline-offset-2 transition-colors hover:text-gold-light"
+            className="text-gold-light underline underline-offset-2 transition-colors hover:text-gold"
             onClick={() => setOpen(false)}
           >
             إلى الأرشيف
           </Link>
-          <span className="text-ink-3">(قريباً)</span>
         </span>
       )}
     </div>
@@ -758,10 +967,10 @@ function ActionButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className={`flex size-7 items-center justify-center rounded-full border transition-colors disabled:opacity-30 ${
+      className={`flex size-9 items-center justify-center rounded-full border transition-colors disabled:opacity-30 ${
         active
-          ? "border-gold/50 text-gold-light"
-          : "border-white/10 text-ink-3 hover:border-gold/40 hover:text-ink-1"
+          ? "border-gold/50 text-gold-light bg-gold/10"
+          : "border-hairline text-ink-3 hover:border-gold/40 hover:text-ink-1 bg-surface-1"
       }`}
     >
       {children}
@@ -772,7 +981,10 @@ function ActionButton({
 function Header({
   persona,
   conversation,
-  uid,
+  sidebarOpen,
+  onToggleSidebar,
+  onOpenMobileHistory,
+  conversationCount,
   renaming,
   renameValue,
   onStartRename,
@@ -783,7 +995,10 @@ function Header({
 }: {
   persona: ReturnType<typeof getPersona>;
   conversation: Conversation;
-  uid: string | null;
+  sidebarOpen: boolean;
+  onToggleSidebar: () => void;
+  onOpenMobileHistory: () => void;
+  conversationCount: number;
   renaming: string | null;
   renameValue: string;
   onStartRename: () => void;
@@ -793,17 +1008,37 @@ function Header({
   onChangePersona: (id: string) => void;
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
-  const { conversations, setActive, remove } = useConversations();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-white/[0.04] backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 py-3">
+    <header className="sticky top-0 z-30 border-b border-hairline bg-surface-solid/90 backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-3xl items-center gap-2.5 px-4 py-3">
+        {!sidebarOpen && (
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label="إظهار قائمة المحادثات"
+            className="hidden lg:flex size-10 shrink-0 items-center justify-center rounded-full border border-hairline text-ink-3 transition-colors hover:border-gold/40 hover:text-ink-1"
+          >
+            <PanelRightOpen className="size-4" />
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={onOpenMobileHistory}
+          aria-label="سجل المحادثات"
+          className="flex lg:hidden size-10 shrink-0 items-center justify-center rounded-full border border-hairline text-ink-3 transition-colors hover:border-gold/40 hover:text-ink-1"
+        >
+          <History className="size-4" />
+          <span className="sr-only">{conversationCount}</span>
+        </button>
+
         <button
           type="button"
           onClick={onNew}
           aria-label="محادثة جديدة"
           title="محادثة جديدة"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-ink-3 transition-colors hover:border-gold/40 hover:text-ink-1"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-hairline text-ink-3 transition-colors hover:border-gold/40 hover:text-ink-1"
         >
           <MessageSquarePlus className="size-4" />
         </button>
@@ -827,7 +1062,7 @@ function Header({
               type="button"
               onClick={onStartRename}
               aria-label={`إعادة تسمية المحادثة: ${conversation.title}`}
-              className="block max-w-full truncate text-start text-sm text-ink-1"
+              className="block max-w-full truncate text-start text-sm font-medium text-ink-1"
             >
               {conversation.title}
             </button>
@@ -837,55 +1072,32 @@ function Header({
             onClick={() => setPickerOpen((v) => !v)}
             aria-expanded={pickerOpen}
             aria-haspopup="dialog"
-            className="display-arabic mt-0.5 flex items-center gap-1.5 text-xs text-ink-3 transition-colors hover:text-ink-1"
+            className="display-arabic mt-0.5 flex items-center gap-1.5 text-xs text-ink-3 transition-colors hover:text-gold-light"
           >
             <span aria-hidden="true">{persona.symbol}</span>
-            {persona.nameAr}
+            <span>{persona.nameAr}</span>
+            <span className="text-ink-3/70">· بدّل الفيلسوف</span>
           </button>
         </div>
-
-        {uid && conversations.length > 1 && (
-          <details className="relative shrink-0">
-            <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-xs text-ink-3 transition-colors hover:border-gold/40 hover:text-ink-1">
-              السجل
-            </summary>
-            <div className="glass-strong absolute end-0 z-40 mt-2 w-72 rounded-2xl p-2">
-              <ul className="flex max-h-72 flex-col gap-1 overflow-y-auto">
-                {conversations.map((c) => (
-                  <li key={c.id} className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setActive(c.id)}
-                      className={`min-w-0 flex-1 truncate rounded-lg px-2 py-2 text-start text-xs transition-colors hover:bg-gold/5 ${c.id === conversation.id ? "text-ink-1" : "text-ink-3"}`}
-                    >
-                      {c.title}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => remove(c.id)}
-                      aria-label={`احذف المحادثة ${c.title}`}
-                      className="flex size-7 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:text-gold-light"
-                    >
-                      <Trash2 className="size-3" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </details>
-        )}
       </div>
 
       {pickerOpen && (
-        <div className="mx-auto w-full max-w-2xl px-4 pb-4">
-          <p className="display-arabic mb-2 text-xs text-ink-3">
-            تغيير الفيلسوف يبدأ محادثة جديدة، حتى لا تتغيّر معنى الأسطر السابقة.
+        <div className="mx-auto w-full max-w-3xl px-4 pb-4">
+          <p className="display-arabic mb-2.5 text-xs text-ink-3">
+            اختيار فيلسوف آخر يبدأ رسالة جديدة مستقلة، لتبقى محادثاتك منظمة لكل حكيم.
           </p>
-          <PersonaCards selectedId={conversation.personaId} onSelect={onChangePersona} />
+          <PersonaCards
+            compact
+            selectedId={conversation.personaId}
+            onSelect={(id) => {
+              setPickerOpen(false);
+              onChangePersona(id);
+            }}
+          />
           <button
             type="button"
             onClick={() => setPickerOpen(false)}
-            className="mt-3 w-full text-center text-xs text-ink-3"
+            className="mt-3 w-full text-center text-xs text-ink-3 hover:text-ink-1"
           >
             إغلاق
           </button>
@@ -921,50 +1133,65 @@ function ConversationList({
   return (
     <section className="mt-10">
       <h2 className="display-arabic mb-3 text-sm font-semibold text-gold-light">
-        محادثاتك
+        محادثاتك ({conversations.length})
       </h2>
-      <ul className="flex flex-col gap-2">
-        {conversations.map((c) => (
-          <li key={c.id} className="glass flex items-center gap-2 px-4 py-3">
-            {renaming === c.id ? (
-              <input
-                value={renameValue}
-                onChange={(e) => onRenameChange(e.target.value)}
-                onBlur={() => onRenameCommit(c.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") onRenameCommit(c.id);
-                }}
-                autoFocus
-                aria-label="اسم المحادثة"
-                className="min-w-0 flex-1 border-b border-gold/40 bg-transparent text-sm text-ink-1 outline-none"
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {conversations.map((c) => {
+          const cp = getPersona(c.personaId);
+          return (
+            <li key={c.id} className="glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
+              <img
+                src={`/images/philosophers/${cp.id}-160.webp`}
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 shrink-0 rounded-full border border-gold/30 object-cover"
               />
-            ) : (
+              {renaming === c.id ? (
+                <input
+                  value={renameValue}
+                  onChange={(e) => onRenameChange(e.target.value)}
+                  onBlur={() => onRenameCommit(c.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") onRenameCommit(c.id);
+                  }}
+                  autoFocus
+                  aria-label="اسم المحادثة"
+                  className="min-w-0 flex-1 border-b border-gold/40 bg-transparent text-sm text-ink-1 outline-none"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpen(c)}
+                  className="min-w-0 flex-1 text-start"
+                >
+                  <span className="display-arabic block truncate text-sm text-ink-1">
+                    {c.title}
+                  </span>
+                  <span className="block truncate text-[11px] text-ink-3">
+                    {cp.nameAr}
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => onOpen(c)}
-                className="display-arabic min-w-0 flex-1 truncate text-start text-sm text-ink-2"
+                onClick={() => onStartRename(c.id, c.title)}
+                aria-label={`إعادة تسمية ${c.title}`}
+                className="text-xs text-ink-3 hover:text-gold-light px-1.5 py-1"
               >
-                {c.title}
+                تسمية
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => onStartRename(c.id, c.title)}
-              aria-label={`إعادة تسمية ${c.title}`}
-              className="text-xs text-ink-3 hover:text-gold-light"
-            >
-              تسمية
-            </button>
-            <button
-              type="button"
-              onClick={() => onDelete(c)}
-              aria-label={`حذف ${c.title}`}
-              className="flex size-7 items-center justify-center rounded-full text-ink-3 hover:text-gold-light"
-            >
-              <Trash2 className="size-3" />
-            </button>
-          </li>
-        ))}
+              <button
+                type="button"
+                onClick={() => onDelete(c)}
+                aria-label={`حذف ${c.title}`}
+                className="flex size-8 items-center justify-center rounded-full text-ink-3 hover:text-gold-light"
+              >
+                <Trash2 className="size-3.5" />
+              </button>
+            </li>
+          );
+        })}
       </ul>
       {!uid && (
         <p className="display-arabic mt-3 text-xs leading-relaxed text-ink-3">

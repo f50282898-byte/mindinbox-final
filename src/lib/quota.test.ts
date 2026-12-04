@@ -241,3 +241,38 @@ it("refuses to grant a fresh in-memory allowance on a misconfigured production i
     vi.mocked(adminConfigured).mockReturnValue(true);
   }
 });
+
+it("persists quota in Cloudflare KV when admin service account is absent in production", async () => {
+  const { adminConfigured } = await import("@/lib/google/token");
+  vi.mocked(adminConfigured).mockReturnValue(false);
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("QUOTA_TEST_MEMORY", "");
+
+  const store = new Map<string, string>();
+  const sym = Symbol.for("__cloudflare-request-context__");
+  (globalThis as Record<symbol, unknown>)[sym] = {
+    env: {
+      QUOTA_KV: {
+        get: async (k: string) => store.get(k) ?? null,
+        put: async (k: string, v: string) => {
+          store.set(k, v);
+        },
+      },
+    },
+  };
+
+  try {
+    const { checkQuota, spendInteraction } = await import("@/lib/quota");
+    for (let i = 0; i < 5; i++) {
+      const rem = await spendInteraction("kv-visitor", "203.0.113.5");
+      expect(rem).toBe(4 - i);
+    }
+    const sixth = await checkQuota("kv-visitor", "203.0.113.5");
+    expect(sixth.allowed).toBe(false);
+    if (!sixth.allowed) expect(sixth.reason).toBe("uid_exhausted");
+  } finally {
+    delete (globalThis as Record<symbol, unknown>)[sym];
+    vi.unstubAllEnvs();
+    vi.mocked(adminConfigured).mockReturnValue(true);
+  }
+});

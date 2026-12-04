@@ -52,6 +52,8 @@ const ACCENT: Readonly<Record<string, string>> = {
   rumi: "var(--lens-rumi)",
   dostoevsky: "var(--lens-dostoevsky)",
   aesop: "var(--lens-aesop)",
+  aurelius: "var(--lens-aurelius)",
+  "al-ghazali": "var(--lens-al-ghazali)",
 };
 
 function accentFor(id: string): string {

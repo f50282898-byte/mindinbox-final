@@ -57,7 +57,7 @@
 | # | Name | Scope | Dependencies | Status |
 |---|------|-------|-------------|--------|
 | M1 | Design Tokens, Typography, Materials & Cinematic Assets | F1, F2, F3, F4, F5, F6: tokens, typography, asset generation, wireframe elimination, manifest | none | DONE |
-| M2 | App Shell & Editorial Home Experience | F7, F8: Header, MobileBottomBar, ShellChrome, Footer, UtopiaHero, micro-interactions | M1 | IN_PROGRESS |
+| M2 | App Shell & Editorial Home Experience | F7, F8: Header, MobileBottomBar, ShellChrome, Footer, UtopiaHero, micro-interactions | M1 | DONE |
 | M3 | Core Intelligence & Reflection Pages | F9, F10, F11, F12, F13, F14: `/wisdom`, `/dialogue`, `/journal`, `/tracker`, `/quotes`, `/paths` | M1, M2 | PLANNED |
 | M4 | Gateways, Commerce & Sanctuary Pages | F15, F16, F17, F18, F19: `/pricing`, `/oracle`, `/sanctum`, `/enter`, `/account` | M1, M2 | PLANNED |
 | M5 | Quality Hardening, E2E Verification & Build Compliance | F20: Playwright E2E suites, WCAG 2.2 AA audit, Next.js Edge build, 100% pass | M3, M4 | PLANNED |
