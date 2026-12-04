@@ -17,12 +17,16 @@ import { Logo } from "@/components/Logo";
 import { LENSES, lensById } from "@/components/lenses/lensToken";
 import { useLocale } from "@/lib/i18n";
 import { AppearanceControls } from "@/components/Header";
+import { useTheme } from "@/components/ThemeProvider";
+import { PhilosopherPortrait } from "@/components/PhilosopherPortrait";
 
 export function UtopiaHero() {
   const router = useRouter();
   const params = useSearchParams();
   const { locale } = useLocale();
+  const { theme } = useTheme();
   const ar = locale === "ar";
+  const isLight = theme === "light";
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [question, setQuestion] = useState("");
 
@@ -98,11 +102,17 @@ export function UtopiaHero() {
           <Link href="/wisdom" className="nav-link">
             {ar ? "الحكمة" : "Wisdom"}
           </Link>
+          <Link href="/dialogue" className="nav-link">
+            {ar ? "الحوار" : "Dialogue"}
+          </Link>
           <Link href="/journal" className="nav-link">
             {ar ? "المفكرة" : "Journal"}
           </Link>
           <Link href="/paths" className="nav-link">
-            {ar ? "اكتشف المسارات" : "Explore paths"}
+            {ar ? "المسارات" : "Paths"}
+          </Link>
+          <Link href="/pricing" className="nav-link">
+            {ar ? "العضويات" : "Membership"}
           </Link>
         </nav>
 
@@ -194,7 +204,7 @@ export function UtopiaHero() {
                 className={selectedId === item.id ? "home-lens-active" : undefined}
               >
                 <Image
-                  src={`/images/philosophers/${item.id}-160.webp`}
+                  src={`/images/philosophers/${item.id}${isLight ? "" : "-dark"}-160.webp`}
                   alt=""
                   width={22}
                   height={22}
@@ -223,22 +233,39 @@ export function UtopiaHero() {
             <div className="home-orbit" />
             <div className="home-portal-artwork">
               {lens ? (
+                <PhilosopherPortrait
+                  id={lens.id}
+                  alt={ar ? lens.nameAr : lens.nameEn}
+                  size={320}
+                  width={200}
+                  height={200}
+                  eager
+                  className="home-portal-img"
+                />
+              ) : isLight ? (
                 <picture>
                   <source
-                    srcSet={`/images/philosophers/${lens.id}-320.avif`}
+                    srcSet="/images/hero/hero-sanctuary-light-640.avif 640w, /images/hero/hero-sanctuary-light-1024.avif 1024w"
                     type="image/avif"
+                    sizes="(max-width: 768px) 180px, 240px"
                   />
                   <source
-                    srcSet={`/images/philosophers/${lens.id}-320.webp`}
+                    srcSet="/images/hero/hero-sanctuary-light-640.webp 640w, /images/hero/hero-sanctuary-light-1024.webp 1024w"
                     type="image/webp"
+                    sizes="(max-width: 768px) 180px, 240px"
                   />
                   <img
-                    src={`/images/philosophers/${lens.id}.webp`}
-                    alt={ar ? lens.nameAr : lens.nameEn}
+                    src="/images/hero/hero-sanctuary-light-640.webp"
+                    alt={
+                      ar
+                        ? "المحراب الفلسفي — اعرف نفسك"
+                        : "The Philosophical Sanctuary — Know Thyself"
+                    }
+                    width={200}
+                    height={200}
                     loading="eager"
                     decoding="async"
-                    width={180}
-                    height={180}
+                    fetchPriority="high"
                     className="home-portal-img"
                   />
                 </picture>
@@ -261,8 +288,8 @@ export function UtopiaHero() {
                         ? "المحراب الفلسفي — اعرف نفسك"
                         : "The Philosophical Sanctuary — Know Thyself"
                     }
-                    width={180}
-                    height={180}
+                    width={200}
+                    height={200}
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
@@ -420,7 +447,7 @@ export function UtopiaHero() {
                 width="640"
                 height="428"
                 aria-label={film.title}
-                poster={`/images/philosophers/${film.poster}-480.webp`}
+                poster={`/images/philosophers/${film.poster}${isLight ? "" : "-dark"}-480.webp`}
               >
                 <source src={`/media/${film.id}.webm`} type="video/webm" />
               </video>

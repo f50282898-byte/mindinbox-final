@@ -12,6 +12,7 @@ import {
   Moon,
   Sun,
   Search,
+  Sparkles,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -68,12 +69,21 @@ export function AppearanceControls() {
             ? "Use light theme"
             : "Use dark theme"
         }
-        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-ink-2 hover:text-ink-1 hover:bg-surface-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        title={
+          ar
+            ? theme === "dark"
+              ? "الوضع الصباحي"
+              : "الوضع الليلي"
+            : theme === "dark"
+            ? "Morning edition"
+            : "Night edition"
+        }
+        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-hairline bg-surface-1 text-ink-2 hover:border-gold/40 hover:text-gold-light hover:bg-surface-2 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
       >
         {theme === "dark" ? (
-          <Sun size={18} aria-hidden="true" />
+          <Sun size={17} className="text-gold" aria-hidden="true" />
         ) : (
-          <Moon size={18} aria-hidden="true" />
+          <Moon size={17} className="text-ink-1" aria-hidden="true" />
         )}
       </button>
     </div>
@@ -211,16 +221,31 @@ export function DesktopHeader() {
                 key={item.id}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="min-h-[44px] inline-flex items-center px-4 py-2 text-sm rounded-lg transition-colors"
+                className="min-h-[44px] inline-flex items-center px-3.5 py-2 text-sm rounded-xl transition-colors"
               >
                 {item.label[locale]}
               </Link>
             );
           })}
+          <Link
+            href="/paths"
+            aria-current={pathname === "/paths" ? "page" : undefined}
+            className="min-h-[44px] inline-flex items-center px-3.5 py-2 text-sm rounded-xl transition-colors"
+          >
+            {locale === "ar" ? "المسارات" : "Paths"}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
           <SearchTrigger />
+          <Link
+            href="/pricing"
+            aria-current={pathname === "/pricing" ? "page" : undefined}
+            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full border border-gold/25 bg-gold/10 text-gold-light hover:border-gold/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <Sparkles size={13} aria-hidden="true" />
+            <span>{locale === "ar" ? "العضويات" : "Membership"}</span>
+          </Link>
           <Link
             href={user ? "/account" : "/enter"}
             className="studio-account min-h-[44px] inline-flex items-center px-4 py-2 text-xs rounded-full border border-edge-2 hover:border-gold hover:text-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"

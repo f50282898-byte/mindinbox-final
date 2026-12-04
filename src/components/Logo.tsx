@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 export interface LogoProps {
   /** Visual size of the logo mark. */
   size?: number;
@@ -11,49 +9,70 @@ export interface LogoProps {
   className?: string;
   /** aria-label override. */
   ariaLabel?: string;
-  /**
-   * Eager-load and de-prioritise the preload scanner.
-   *
-   * Only for a logo inside the first viewport. `next/image` lazy-loads by default,
-   * which means a hero logo asks for its own bytes *after* the browser has already
-   * been told what the LCP element is — the image arrives one round trip late for
-   * a 1.7KB file. Off everywhere else, where it would only compete with real
-   * content for bandwidth.
-   */
+  /** Preserved for API compatibility with eager-loaded headers. */
   priority?: boolean;
 }
 
 /**
- * Official supplied mark. The artwork includes its ivory ground, so it remains
- * legible in both themes without recolouring the source.
+ * Dual-theme geometric Sanctuary emblem.
+ *
+ * Sculpted directly with theme-aware strokes and gold accents (no hardcoded
+ * ivory disc), adapting effortlessly between Morning Parchment and Night Obsidian.
  */
 export function Logo({
   size = 32,
   withWordmark = false,
   className = "",
   ariaLabel,
-  priority = false,
 }: LogoProps) {
   const defaultAriaLabel = `عقل في صندوق${withWordmark ? " — Mind in a Box" : ""}`;
 
   return (
     <span
-      className={`inline-flex items-center gap-2 ${className}`}
+      className={`inline-flex items-center gap-2.5 ${className}`}
       aria-hidden={withWordmark ? "true" : undefined}
     >
-      <Image
-        src="/images/logo-128.webp"
-        alt={withWordmark ? "" : ariaLabel ?? defaultAriaLabel}
-        width={size}
-        height={size}
-        sizes={`${size}px`}
-        unoptimized
-        priority={priority}
-        className="shrink-0 rounded-full bg-[#f8f4e8] object-contain"
-      />
+      <span
+        style={{ width: size, height: size }}
+        className="relative inline-flex shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-surface-2 shadow-[var(--specular-hairline)]"
+      >
+        <svg
+          width={Math.round(size * 0.68)}
+          height={Math.round(size * 0.68)}
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-label={withWordmark ? undefined : ariaLabel ?? defaultAriaLabel}
+          role={withWordmark ? undefined : "img"}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Outer isometric sanctuary frame */}
+          <path
+            d="M16 3L27.5 9.5V22.5L16 29L4.5 22.5V9.5L16 3Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+            className="text-ink-1"
+          />
+          {/* Inner horizon ribs */}
+          <path
+            d="M4.5 9.5L16 16L27.5 9.5M16 16V29"
+            stroke="rgb(var(--gold))"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Contemplative mind aperture */}
+          <circle
+            cx="16"
+            cy="12"
+            r="2.4"
+            fill="rgb(var(--gold))"
+          />
+        </svg>
+      </span>
 
       {withWordmark && (
-        <span className="display-arabic font-bold text-lg leading-none text-gold-light">
+        <span className="display-arabic font-bold text-lg leading-none text-ink-1">
           عقل في صندوق
         </span>
       )}
@@ -66,24 +85,26 @@ export function Logo({
  *
  * Returns a data URL for an SVG favicon that adapts to the colour scheme
  * via `prefers-color-scheme` media query inside the SVG itself.
- * This single file serves both themes without JS.
  */
 export function generateFaviconSVG(): string {
   return `<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
     @media (prefers-color-scheme: dark) {
-      .mark { stroke: #D4AF37; }
-      .inner { fill: #D4AF37; }
-      .dot { fill: #050505; }
-    }
-    @media (prefers-color-scheme: light) {
-      .mark { stroke: #050505; }
-      .inner { fill: #050505; }
+      .bg { fill: #0E1118; }
+      .mark { stroke: #E6DCC6; }
+      .ribs { stroke: #D4AF37; }
       .dot { fill: #D4AF37; }
     }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #F5F1E8; }
+      .mark { stroke: #1A1714; }
+      .ribs { stroke: #8C6818; }
+      .dot { fill: #8C6818; }
+    }
   </style>
-  <rect class="mark" x="4" y="4" width="56" height="56" rx="10" stroke-width="3" fill="none"/>
-  <rect class="inner" x="16" y="16" width="32" height="32" rx="6"/>
-  <circle class="dot" cx="32" cy="32" r="6"/>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <path class="mark" d="M32 10L51 20.5V43.5L32 54L13 43.5V20.5L32 10Z" stroke-width="2.6" stroke-linejoin="round"/>
+  <path class="ribs" d="M13 20.5L32 31.5L51 20.5M32 31.5V54" stroke-width="2.2" stroke-linecap="round"/>
+  <circle class="dot" cx="32" cy="23.5" r="4"/>
 </svg>`;
 }

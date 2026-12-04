@@ -406,7 +406,7 @@ export async function POST(request: Request) {
         cooldownMs: settings.breakerCooldownMs,
       },
       maxOutputChars: settings.maxOutputChars,
-      temperature: 0.85,
+      temperature: 0.52,
       signal: quotaAbort.signal,
     });
 

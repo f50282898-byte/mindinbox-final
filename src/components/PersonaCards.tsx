@@ -1,6 +1,7 @@
 "use client";
 
 import { PERSONAS, type Persona } from "@/lib/ai/personas";
+import { PhilosopherPortrait } from "@/components/PhilosopherPortrait";
 
 /**
  * Compact Philosopher Selector — sleek AI-app style cards.
@@ -68,18 +69,13 @@ function PersonaCard({
       }`}
     >
       <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold/30 bg-surface-solid shadow-sm">
-        <picture>
-          <source srcSet={`/images/philosophers/${persona.id}-160.avif`} type="image/avif" />
-          <source srcSet={`/images/philosophers/${persona.id}-160.webp`} type="image/webp" />
-          <img
-            src={`/images/philosophers/${persona.id}.webp`}
-            alt=""
-            width={44}
-            height={44}
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-        </picture>
+        <PhilosopherPortrait
+          id={persona.id}
+          size={160}
+          width={44}
+          height={44}
+          className="transition-transform duration-300 group-hover:scale-105"
+        />
         <span
           aria-hidden="true"
           className="absolute -bottom-0.5 -end-0.5 flex size-4 items-center justify-center rounded-full border border-gold/40 bg-surface-solid text-[8px] text-gold-light"

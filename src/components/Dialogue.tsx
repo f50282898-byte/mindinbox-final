@@ -6,6 +6,7 @@ import { PERSONAS } from "@/lib/ai/personas";
 import { consumeDialogue, readDialogueError } from "@/lib/dialogue-client";
 import { Markdown } from "@/components/Markdown";
 import { PersonaCards } from "@/components/PersonaCards";
+import { PhilosopherPortrait } from "@/components/PhilosopherPortrait";
 import { useAppStore } from "@/lib/store";
 import { useSession } from "@/lib/session";
 
@@ -246,102 +247,104 @@ export function Dialogue() {
   /* â”€â”€ Setup â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   if (phase === "setup") {
     return (
-      <div className="mx-auto w-full max-w-2xl px-5 py-10">
+      <div className="mx-auto w-full max-w-4xl px-5 py-10 sm:py-14">
         <header className="mb-8">
-          <h1 className="display-arabic text-2xl font-bold text-gold-light">الحوار</h1>
-          <p className="display-latin mt-1 text-xs tracking-[0.25em] text-ink-3">
-            DIALOGUE
+          <p className="display-latin text-[11px] tracking-[0.26em] text-gold-muted uppercase">
+            PHILOSOPHICAL DEBATE · DIALOGUE
           </p>
-          <p className="display-arabic mt-4 leading-loose text-gold-muted">
-            اسأل سؤالاً واحداً، واختر فيلسوفين ليجيبا عنه. سيتبادلان ثلاث جولات، ثم
-            تأتي خلاصة محايدة تبيّن أين اتفقا وأين اختلفا.
+          <h1 className="display-arabic mt-1.5 text-3xl sm:text-4xl font-bold text-ink-1">الحوار</h1>
+          <p className="display-arabic mt-3 max-w-2xl leading-relaxed text-ink-2">
+            اسأل سؤالاً واحداً، واختر فيلسوفين ليتناظرا حوله في ثلاث جولاتٍ متتالية، ثم اقرأ خلاصةً محايدة تبيّن موضع الاتفاق والاختلاف.
           </p>
         </header>
 
-        <label htmlFor="dialogue-question" className="display-arabic mb-2 block text-sm font-semibold text-gold-light">
-          سؤالك
-        </label>
-        <textarea
-          id="dialogue-question"
-          dir="auto"
-          rows={3}
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder="هل الحرّية ممكنة، أم أنها أثر سببي لا أكثر؟"
-          className="field w-full resize-y py-3"
-        />
+        <section className="glass rounded-3xl p-5 sm:p-7">
+          <label htmlFor="dialogue-question" className="display-arabic mb-2 block text-sm font-semibold text-gold-light">
+            سؤالك
+          </label>
+          <textarea
+            id="dialogue-question"
+            dir="auto"
+            rows={3}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            placeholder="هل الحرّية ممكنة، أم أنها أثر سببي لا أكثر؟"
+            className="field w-full resize-y py-3"
+          />
 
-        <h2 className="display-arabic mb-3 mt-8 text-sm font-semibold text-gold-light">
-          {picks ? `اختر ${assigning === 0 ? "الفلسوف الأول" : "الفلسوف الثاني"}` : "اختر الفيلسوفين"}
-        </h2>
+          <h2 className="display-arabic mb-3 mt-7 text-sm font-semibold text-gold-light">
+            {picks ? `اختر ${assigning === 0 ? "الفيلسوف الأول" : "الفيلسوف الثاني"}` : "اختر الفيلسوفين"}
+          </h2>
 
-        <PersonaCards
-          selectedId={picks ? picks[assigning] : "__none__"}
-          onSelect={(id) => {
-            setPicks((prev) => {
-              if (!prev) return [id, PERSONAS.find((p) => p.id !== id)?.id ?? id];
-              const next: [string, string] = [...prev];
-              next[assigning] = id;
-              // The same philosopher twice is not a dialogue, so the other slot
-              // is moved rather than left in conflict.
-              if (next[0] === next[1]) next[assigning === 0 ? 1 : 0] = PERSONAS.find(
-                (p) => p.id !== id
-              )!.id;
-              return next;
-            });
-            if (picks) setAssigning(assigning === 0 ? 1 : 0);
-          }}
-        />
+          <PersonaCards
+            compact
+            selectedId={picks ? picks[assigning] : "__none__"}
+            onSelect={(id) => {
+              setPicks((prev) => {
+                if (!prev) return [id, PERSONAS.find((p) => p.id !== id)?.id ?? id];
+                const next: [string, string] = [...prev];
+                next[assigning] = id;
+                // The same philosopher twice is not a dialogue, so the other slot
+                // is moved rather than left in conflict.
+                if (next[0] === next[1]) next[assigning === 0 ? 1 : 0] = PERSONAS.find(
+                  (p) => p.id !== id
+                )!.id;
+                return next;
+              });
+              if (picks) setAssigning(assigning === 0 ? 1 : 0);
+            }}
+          />
 
-        {picks && (
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <p className="display-arabic text-sm text-gold-muted">
-              {PERSONAS.find((p) => p.id === picks[0])?.nameAr}{" "}
-              <span aria-hidden="true">â‡„</span>{" "}
-              {PERSONAS.find((p) => p.id === picks[1])?.nameAr}
+          {picks && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-surface-solid px-4 py-3">
+              <p className="display-arabic flex items-center gap-2 text-sm text-ink-1 font-medium">
+                <span>{PERSONAS.find((p) => p.id === picks[0])?.nameAr}</span>
+                <span aria-hidden="true" className="text-gold">⇄</span>
+                <span>{PERSONAS.find((p) => p.id === picks[1])?.nameAr}</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setPicks(null);
+                  setAssigning(0);
+                }}
+                className="text-xs text-ink-3 underline underline-offset-4 hover:text-gold-light"
+              >
+                تغيير
+              </button>
+            </div>
+          )}
+
+          {error && (
+            <p role="alert" className="display-arabic mt-4 text-sm text-gold-light">
+              {error}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setPicks(null);
-                setAssigning(0);
-              }}
-              className="text-xs text-ink-3 underline underline-offset-4 hover:text-gold-light"
-            >
-              تغيير
-            </button>
-          </div>
-        )}
+          )}
 
-        {error && (
-          <p role="alert" className="display-arabic mt-4 text-sm text-gold-light">
-            {error}
-          </p>
-        )}
+          <button
+            type="button"
+            onClick={() => void start()}
+            disabled={!picks || question.trim().length < 3}
+            className="btn-gold mt-7 w-full py-4 disabled:opacity-40"
+          >
+            ابدأ الحوار
+          </button>
 
-        <button
-          type="button"
-          onClick={() => void start()}
-          disabled={!picks || question.trim().length < 3}
-          className="btn-gold mt-8 w-full py-4 disabled:opacity-40"
-        >
-          ابدأ الحوار
-        </button>
-
-        {authState !== "loading" && (
-          <p className="display-arabic mt-4 text-center text-xs text-ink-3">
-            يمكنك قراءة جولة كاملة مجاناً قبل أن نطلب منك أي قرار.
-          </p>
-        )}
+          {authState !== "loading" && (
+            <p className="display-arabic mt-4 text-center text-xs text-ink-3">
+              يمكنك قراءة جولة كاملة مجاناً قبل أن نطلب منك أي قرار.
+            </p>
+          )}
+        </section>
       </div>
     );
   }
 
-  /* â”€â”€ The dialogue â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── The dialogue ─────────────────────────────────────────────────────── */
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-40 pt-8">
-      <h1 className="display-arabic text-xl font-bold text-gold-light">الحوار</h1>
-      <p dir="auto" className="display-arabic mt-2 text-sm leading-relaxed text-gold-muted">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-40 pt-8 sm:pt-12">
+      <h1 className="display-arabic text-2xl font-bold text-ink-1">الحوار</h1>
+      <p dir="auto" className="display-arabic mt-2 text-base leading-relaxed text-ink-2">
         {question}
       </p>
 
@@ -358,9 +361,14 @@ export function Dialogue() {
           const empty = !turn.text;
           return (
             <article key={`${turn.personaId}-${i}`} dir="auto">
-              <h2 className="ink-attribution mb-2 flex items-center gap-2">
-                <span aria-hidden="true">{persona?.symbol}</span>
-                {persona?.nameAr}
+              <h2 className="ink-attribution mb-2.5 flex items-center gap-2.5">
+                {persona && (
+                  <span className="size-7 shrink-0 overflow-hidden rounded-full border border-gold/35 block">
+                    <PhilosopherPortrait id={persona.id} size={160} width={28} height={28} />
+                  </span>
+                )}
+                <span>{persona?.nameAr}</span>
+                <span aria-hidden="true" className="text-gold text-xs">{persona?.symbol}</span>
               </h2>
               {empty ? (
                 /* Reserved height, so the arrival of the first token moves nothing.

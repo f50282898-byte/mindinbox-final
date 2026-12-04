@@ -21,6 +21,7 @@ import { GateDialog } from "@/components/GateDialog";
 import { BottomSheet } from "@/components/BottomSheet";
 import { Markdown, markdownToText } from "@/components/Markdown";
 import { PersonaCards } from "@/components/PersonaCards";
+import { PhilosopherPortrait } from "@/components/PhilosopherPortrait";
 import { QuotaMeter } from "@/components/QuotaMeter";
 import { recentWisdomTurns } from "@/lib/ai/recent-wisdom-turns";
 import { getPersona, PERSONAS } from "@/lib/ai/personas";
@@ -492,13 +493,9 @@ export function WisdomChat() {
                       onClick={() => setActive(c.id)}
                       className="flex min-w-0 flex-1 items-center gap-2.5 py-1 text-start min-h-[36px]"
                     >
-                      <img
-                        src={`/images/philosophers/${cp.id}-160.webp`}
-                        alt=""
-                        width={26}
-                        height={26}
-                        className="size-6.5 shrink-0 rounded-full border border-gold/30 object-cover"
-                      />
+                      <span className="size-6.5 shrink-0 overflow-hidden rounded-full border border-gold/30 block">
+                        <PhilosopherPortrait id={cp.id} size={160} width={26} height={26} />
+                      </span>
                       <span className="min-w-0 flex-1">
                         <span className={`display-arabic block truncate text-xs font-medium ${isSelected ? "text-ink-1" : "text-ink-2"}`}>
                           {c.title}
@@ -580,13 +577,9 @@ export function WisdomChat() {
                   {!isUser && (
                     <article className="flex flex-col gap-2.5 mb-2 w-full">
                       <div className="flex items-center gap-2.5 px-1">
-                        <img
-                          src={`/images/philosophers/${msgPersona.id}-160.webp`}
-                          alt=""
-                          width={28}
-                          height={28}
-                          className="size-7 shrink-0 rounded-full border border-gold/40 object-cover"
-                        />
+                        <span className="size-7 shrink-0 overflow-hidden rounded-full border border-gold/40 block">
+                          <PhilosopherPortrait id={msgPersona.id} size={160} width={28} height={28} />
+                        </span>
                         <div className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2">
                           <span className="display-arabic font-bold text-gold-light text-sm">
                             {msgPersona.nameAr}
@@ -819,13 +812,9 @@ export function WisdomChat() {
                           : "text-ink-2 hover:bg-surface-2"
                       }`}
                     >
-                      <img
-                        src={`/images/philosophers/${cp.id}-160.webp`}
-                        alt=""
-                        width={26}
-                        height={26}
-                        className="size-6 shrink-0 rounded-full object-cover"
-                      />
+                      <span className="size-6 shrink-0 overflow-hidden rounded-full block">
+                        <PhilosopherPortrait id={cp.id} size={160} width={26} height={26} />
+                      </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-xs font-medium">{c.title}</span>
                         <span className="block truncate text-[10px] text-ink-3">{cp.nameAr}</span>
@@ -1076,7 +1065,7 @@ function Header({
           >
             <span aria-hidden="true">{persona.symbol}</span>
             <span>{persona.nameAr}</span>
-            <span className="text-ink-3/70">· بدّل الفيلسوف</span>
+            <span className="text-ink-3">· بدّل الفيلسوف</span>
           </button>
         </div>
       </div>
@@ -1140,13 +1129,9 @@ function ConversationList({
           const cp = getPersona(c.personaId);
           return (
             <li key={c.id} className="glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
-              <img
-                src={`/images/philosophers/${cp.id}-160.webp`}
-                alt=""
-                width={32}
-                height={32}
-                className="size-8 shrink-0 rounded-full border border-gold/30 object-cover"
-              />
+              <span className="size-8 shrink-0 overflow-hidden rounded-full border border-gold/30 block">
+                <PhilosopherPortrait id={cp.id} size={160} width={32} height={32} />
+              </span>
               {renaming === c.id ? (
                 <input
                   value={renameValue}

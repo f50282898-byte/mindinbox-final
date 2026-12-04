@@ -123,10 +123,10 @@
 .home-copy h1 {
   font-family: var(--font-display-ar);
   font-weight: 400;
-  font-size: clamp(38px, 4.4vw, 68px);
-  line-height: var(--leading-relaxed);
+  font-size: clamp(38px, 4.4vw, 66px);
+  line-height: 1.28;
   letter-spacing: 0;
-  margin-block: 20px;
+  margin-block: 18px;
   text-wrap: balance;
 }
 .home-copy h1 em {
@@ -144,19 +144,19 @@
 
 /* Atmospheric Composer */
 .home-composer {
-  margin-top: 30px;
+  margin-top: 28px;
   padding: 22px;
   border: 1px solid var(--border-hairline);
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--surface-solid);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: var(--specular-hairline), 0 20px 48px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--specular-hairline), var(--shadow-3);
   transition: border-color var(--dur-3) var(--ease-silk), box-shadow var(--dur-3) var(--ease-silk);
 }
 .home-composer:focus-within {
-  border-color: rgba(var(--gold), 0.55);
-  box-shadow: var(--specular-hairline), 0 0 32px rgba(var(--gold), 0.16), 0 20px 48px -20px rgba(0, 0, 0, 0.8);
+  border-color: rgb(var(--gold) / 0.55);
+  box-shadow: var(--specular-hairline), var(--glow-gold), var(--shadow-3);
 }
 .home-composer label {
   display: block;
@@ -284,8 +284,8 @@
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   border-radius: 220px 220px 24px 24px;
-  background: radial-gradient(ellipse at 50% 42%, var(--accent-quiet), transparent 65%), var(--surface-1);
-  box-shadow: var(--specular-hairline), 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  background: radial-gradient(ellipse at 50% 42%, var(--accent-quiet), transparent 65%), var(--bg-1);
+  box-shadow: var(--specular-hairline), var(--shadow-3);
   padding: 46px 28px 30px;
 }
 .home-art-index {
@@ -323,18 +323,21 @@
 }
 .home-portal-artwork {
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -58%);
+  transform: translate(-50%, -56%);
   overflow: hidden;
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 36px var(--accent-quiet), inset 0 0 20px #000c, 0 32px 70px -18px #0009;
+  border: 1.5px solid rgb(var(--gold) / 0.45);
+  box-shadow: 0 0 36px var(--accent-quiet), var(--shadow-3);
   transition: all 400ms var(--ease-silk);
   z-index: 2;
-  background: #0e1111;
+  background: #0E1118;
+}
+[data-theme="light"] .home-portal-artwork {
+  background: #F5F1E8;
 }
 .home-portal-artwork img {
   width: 100%;
@@ -414,7 +417,7 @@
 .home-practice:hover {
   background: var(--surface-2);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-2);
 }
 .home-practice:active {
   transform: translateY(0) scale(0.99);
@@ -466,9 +469,9 @@
   padding: clamp(1.5rem, 4vw, 3rem);
   color: var(--text-1);
   border: 1px solid var(--border-hairline);
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--surface-solid);
-  box-shadow: var(--specular-hairline), 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--specular-hairline), var(--shadow-3);
 }
 .reading-heading {
   max-width: 42rem;
@@ -506,8 +509,8 @@
 .reading-cards button:hover {
   color: var(--accent);
   transform: translateY(-3px);
-  border-color: rgba(var(--gold), 0.35);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45), var(--specular-hairline);
+  border-color: rgb(var(--gold) / 0.35);
+  box-shadow: var(--shadow-2), var(--specular-hairline);
 }
 .reading-cards button:active {
   transform: translateY(-1px) scale(0.99);
@@ -538,8 +541,8 @@
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--border-hairline);
   background: var(--surface-solid);
-  border-radius: 20px;
-  box-shadow: var(--specular-hairline), 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  border-radius: 22px;
+  box-shadow: var(--specular-hairline), var(--shadow-3);
 }
 .argument-game h2 {
   font-family: var(--font-display-ar);
@@ -630,7 +633,7 @@
   border-radius: 16px;
   overflow: hidden;
   background: var(--surface-1);
-  box-shadow: var(--specular-hairline), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--specular-hairline), var(--shadow-3);
 }
 .portrait-films video {
   display: block;
@@ -975,5 +978,4 @@
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
 }

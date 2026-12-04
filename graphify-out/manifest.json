@@ -372,9 +372,9 @@
     "semantic_hash": "917a8f42240e0cbc8ba640d7f996d120"
   },
   "src/app/api/ai/route.ts": {
-    "mtime": 1796389167.170318,
-    "seen": 1796389678.9144788,
-    "ast_hash": "5c0d8362e28b6c4f5414c2c4cb97720f",
+    "mtime": 1796397424.5469785,
+    "seen": 1796397987.5700772,
+    "ast_hash": "7f14ce1a34f58f8c5a3fc7bdfbd86abf",
     "semantic_hash": ""
   },
   "src/app/api/auth/entitlements/route.ts": {
@@ -390,10 +390,10 @@
     "semantic_hash": "b34a51d4f667becc47c1b26b881ad75c"
   },
   "src/app/api/dialogue/route.ts": {
-    "mtime": 1793404919.422297,
-    "seen": 1793574983.8365233,
-    "ast_hash": "454c254bcfb5a127f6ca2f097f330aea",
-    "semantic_hash": "454c254bcfb5a127f6ca2f097f330aea"
+    "mtime": 1796397445.9587014,
+    "seen": 1796397987.5700948,
+    "ast_hash": "3024fbc1f607143205f192f6b6146418",
+    "semantic_hash": ""
   },
   "src/app/api/quotes/card/route.ts": {
     "mtime": 1792194330.4814403,
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "src/app/paths/page.tsx": {
-    "mtime": 1795952248.966796,
-    "seen": 1796389678.9145715,
-    "ast_hash": "cc78d0ccd765bd19a31f5856f8b4abd3",
+    "mtime": 1796397740.9195147,
+    "seen": 1796397987.570161,
+    "ast_hash": "961e687c3f20567f9bfb2a175cbd25ef",
     "semantic_hash": ""
   },
   "src/app/pricing/page.tsx": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "src/components/Dialogue.tsx": {
-    "mtime": 1795952248.9470203,
-    "seen": 1796389678.914676,
-    "ast_hash": "2e84800e5283490b1cb76c0f5d3f68d6",
+    "mtime": 1796397715.0373547,
+    "seen": 1796397987.570244,
+    "ast_hash": "0b15a99a36d5d523d901fefa411743cb",
     "semantic_hash": ""
   },
   "src/components/Footer.tsx": {
@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1796389400.324039,
-    "seen": 1796389678.9147055,
-    "ast_hash": "a1770aa18ec80cfdef9a722a9b6c340c",
+    "mtime": 1796397645.0307908,
+    "seen": 1796397987.5702686,
+    "ast_hash": "11a089ee6b82ed14f8b4f78ff9582879",
     "semantic_hash": ""
   },
   "src/components/LegalDocument.tsx": {
@@ -612,10 +612,10 @@
     "semantic_hash": ""
   },
   "src/components/Logo.tsx": {
-    "mtime": 1791998083.8726275,
-    "seen": 1793574983.8366432,
-    "ast_hash": "53051005287b54cccb1e1439dbf3546e",
-    "semantic_hash": "53051005287b54cccb1e1439dbf3546e"
+    "mtime": 1796397552.8722408,
+    "seen": 1796397987.5702782,
+    "ast_hash": "d5709cd7fb341e27d011ff6a36638dbd",
+    "semantic_hash": ""
   },
   "src/components/Markdown.tsx": {
     "mtime": 1795952269.1632845,
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "src/components/PersonaCards.tsx": {
-    "mtime": 1796389283.6772406,
-    "seen": 1796389678.914749,
-    "ast_hash": "99e168a8324cc5d6d4cb10228a91fbe0",
+    "mtime": 1796397601.4694288,
+    "seen": 1796397987.5702999,
+    "ast_hash": "a7dccc10de7a59e48a2b0bae5130fc19",
     "semantic_hash": ""
   },
   "src/components/PremiumShield.tsx": {
@@ -690,9 +690,9 @@
     "semantic_hash": "8093c9b48abfc81ce07625b103ae7b4f"
   },
   "src/components/UtopiaHero.tsx": {
-    "mtime": 1796389483.805849,
-    "seen": 1796389678.9148054,
-    "ast_hash": "345138c370e2ad866f55e0e75ea889fa",
+    "mtime": 1796397682.532518,
+    "seen": 1796397987.5703456,
+    "ast_hash": "d4b2c7f2fd571715235487d50cb3a2f7",
     "semantic_hash": ""
   },
   "src/components/ViewTransitions.tsx": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "src/components/WisdomChat.tsx": {
-    "mtime": 1796389336.5989554,
-    "seen": 1796389678.9148169,
-    "ast_hash": "b67da43d70b81463536e9f70fd02e378",
+    "mtime": 1796397858.4319887,
+    "seen": 1796397987.570352,
+    "ast_hash": "23f3cee5b6a8e253dd6786e489fe8fc5",
     "semantic_hash": ""
   },
   "src/components/admin/AdminGate.tsx": {
@@ -732,10 +732,10 @@
     "semantic_hash": ""
   },
   "src/components/art/ArtLayer.tsx": {
-    "mtime": 1792751949.7598011,
-    "seen": 1793574983.8367138,
-    "ast_hash": "05f8841c78ae02a94800ed56e644bcd5",
-    "semantic_hash": "05f8841c78ae02a94800ed56e644bcd5"
+    "mtime": 1796397552.7352355,
+    "seen": 1796397987.5703716,
+    "ast_hash": "ce8e9fa1cecbc81d1fa4203ef6ea8edb",
+    "semantic_hash": ""
   },
   "src/components/audio/AmbientAudioToggle.tsx": {
     "mtime": 1792202120.8588245,
@@ -888,10 +888,10 @@
     "semantic_hash": "a7ef811912c8c9165a45e875626e6369"
   },
   "src/lib/ai/dialogue-prompts.ts": {
-    "mtime": 1791064008.4131308,
-    "seen": 1793574983.8367999,
-    "ast_hash": "49b1afad497a759216e5a9a5fb4fe445",
-    "semantic_hash": "49b1afad497a759216e5a9a5fb4fe445"
+    "mtime": 1796397446.0553825,
+    "seen": 1796397987.5704646,
+    "ast_hash": "28abb5bfc3939282dff5e4c04308ce90",
+    "semantic_hash": ""
   },
   "src/lib/ai/dialogue-types.ts": {
     "mtime": 1793403192.4109857,
@@ -918,9 +918,9 @@
     "semantic_hash": ""
   },
   "src/lib/ai/prompts.ts": {
-    "mtime": 1796389167.114012,
-    "seen": 1796389678.9150326,
-    "ast_hash": "e1d14579afba612bc2e0e586b85d55f3",
+    "mtime": 1796397424.6345127,
+    "seen": 1796397987.5704825,
+    "ast_hash": "92ede3289c4db289d9a630dad68031f2",
     "semantic_hash": ""
   },
   "src/lib/ai/providers/anthropic.ts": {
@@ -948,9 +948,9 @@
     "semantic_hash": "950ce3ec45447a0adf3916b73a6830fa"
   },
   "src/lib/ai/providers/openai-compatible.ts": {
-    "mtime": 1793578485.9355545,
-    "seen": 1793578871.3217382,
-    "ast_hash": "f831c04e4fc5c8dac9d99087a24e82d4",
+    "mtime": 1796397424.4356039,
+    "seen": 1796397987.5705228,
+    "ast_hash": "4c01adca802572d112745482417f5a3f",
     "semantic_hash": ""
   },
   "src/lib/ai/safety/injection.ts": {
@@ -972,9 +972,9 @@
     "semantic_hash": "00c8cce6842b26b38294207ad2b0845f"
   },
   "src/lib/ai/settings.ts": {
-    "mtime": 1796389152.9560401,
-    "seen": 1796389678.9151196,
-    "ast_hash": "8a4bc5f9d3dec5aa3fae3dee617e84e3",
+    "mtime": 1796397424.3558352,
+    "seen": 1796397987.5705523,
+    "ast_hash": "282e607c7edae60a28cc789ec67316a5",
     "semantic_hash": ""
   },
   "src/lib/ai/sse.ts": {
@@ -1974,27 +1974,27 @@
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-1024.webp": {
-    "mtime": 1793485402.545,
-    "seen": 1793574826.22041,
-    "ast_hash": "51b4f1e0333fe005e055f2b5ac024269",
+    "mtime": 1796397524.049,
+    "seen": 1796397987.5713723,
+    "ast_hash": "41637790d3a07cea8af70e95714b8f7f",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-1280.webp": {
-    "mtime": 1793485406.087,
-    "seen": 1793574826.22056,
-    "ast_hash": "51b4f1e0333fe005e055f2b5ac024269",
+    "mtime": 1796397526.457,
+    "seen": 1796397987.571376,
+    "ast_hash": "8417e6345868a1d1bee21045cbacf8fa",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-640.webp": {
-    "mtime": 1793485400.634,
-    "seen": 1793574826.220567,
-    "ast_hash": "3238b0b44fbdd7c015081973837b0a8e",
+    "mtime": 1796397522.845,
+    "seen": 1796397987.5713797,
+    "ast_hash": "d7ba959500da13d7509cf3fa2cf78bf2",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary.webp": {
-    "mtime": 1793485409.935,
-    "seen": 1793574826.2205732,
-    "ast_hash": "4488e3d942bcdd6a58525dd22a57c29a",
+    "mtime": 1796397522.57,
+    "seen": 1796397987.5714123,
+    "ast_hash": "661f68d7f42ef12e9997ce5278ce615b",
     "semantic_hash": ""
   },
   "public/images/logo-128.webp": {
@@ -2004,99 +2004,99 @@
     "semantic_hash": ""
   },
   "public/images/philosophers/aesop-160.webp": {
-    "mtime": 1793577799.718,
-    "seen": 1793578871.3227158,
-    "ast_hash": "f4fe49f1c55bd5fb4149da9a45ee06c4",
+    "mtime": 1796397516.087,
+    "seen": 1796397987.5714235,
+    "ast_hash": "ba39db6226f0fdddc1d83a720a210e02",
     "semantic_hash": ""
   },
   "public/images/philosophers/aesop-320.webp": {
-    "mtime": 1793577800.102,
-    "seen": 1793578871.322721,
-    "ast_hash": "f2e60f90236976f87490fc3676ee613d",
+    "mtime": 1796397516.495,
+    "seen": 1796397987.5714278,
+    "ast_hash": "5a49e321165d7101760121833575fd48",
     "semantic_hash": ""
   },
   "public/images/philosophers/aesop-480.webp": {
-    "mtime": 1793577800.613,
-    "seen": 1793578871.3227258,
-    "ast_hash": "90feff7ce55a506495fec2590c8430dd",
+    "mtime": 1796397517.058,
+    "seen": 1796397987.571433,
+    "ast_hash": "6c1af0dcccf00115be8372a6958642a5",
     "semantic_hash": ""
   },
   "public/images/philosophers/aesop.webp": {
-    "mtime": 1793577801.444,
-    "seen": 1793578871.3227305,
-    "ast_hash": "e6f0cf204d8a7aab59d3eb9ed229c9d5",
+    "mtime": 1796397515.969,
+    "seen": 1796397987.5714552,
+    "ast_hash": "334960e2e03903af3b4e2c6470a73745",
     "semantic_hash": ""
   },
   "public/images/philosophers/dostoevsky-160.webp": {
-    "mtime": 1793577801.535,
-    "seen": 1793578871.3227355,
-    "ast_hash": "4ca9fcaf54571a68c5958b8ff807959d",
+    "mtime": 1796397514.032,
+    "seen": 1796397987.571595,
+    "ast_hash": "6331398f6a06c988bd92835022400c55",
     "semantic_hash": ""
   },
   "public/images/philosophers/dostoevsky-320.webp": {
-    "mtime": 1793577801.906,
-    "seen": 1793578871.3227403,
-    "ast_hash": "c72f74a4d0b91be0c2eb9448d112d08b",
+    "mtime": 1796397514.409,
+    "seen": 1796397987.5715983,
+    "ast_hash": "140c02d3c99eceddc9f13403742d9e54",
     "semantic_hash": ""
   },
   "public/images/philosophers/dostoevsky-480.webp": {
-    "mtime": 1793577802.344,
-    "seen": 1793578871.3227446,
-    "ast_hash": "b2fa1a03fccbc39da77ca433e4747e4c",
+    "mtime": 1796397514.926,
+    "seen": 1796397987.5716016,
+    "ast_hash": "55ca62706228b68a5cca2085a4f5cdbe",
     "semantic_hash": ""
   },
   "public/images/philosophers/dostoevsky.webp": {
-    "mtime": 1793577802.969,
-    "seen": 1793578871.3227491,
-    "ast_hash": "5fe7f3114235d81db5574928e1c3a618",
+    "mtime": 1796397513.93,
+    "seen": 1796397987.5716164,
+    "ast_hash": "a030b5589021938f85971aa10212a558",
     "semantic_hash": ""
   },
   "public/images/philosophers/plato-160.webp": {
-    "mtime": 1793577803.056,
-    "seen": 1793578871.3227549,
-    "ast_hash": "4e27eaeb39b5d2e8e180c15a44089933",
+    "mtime": 1796397510.316,
+    "seen": 1796397987.5716193,
+    "ast_hash": "0d11879c818037f01caaa95a47ca023a",
     "semantic_hash": ""
   },
   "public/images/philosophers/plato-320.webp": {
-    "mtime": 1793577803.374,
-    "seen": 1793578871.3227599,
-    "ast_hash": "e33ba8284c99e4233300a4b8b234fe15",
+    "mtime": 1796397510.841,
+    "seen": 1796397987.5716224,
+    "ast_hash": "19f3034dd3976ea5f8c53299a1541c67",
     "semantic_hash": ""
   },
   "public/images/philosophers/plato-480.webp": {
-    "mtime": 1793577803.788,
-    "seen": 1793578871.3227644,
-    "ast_hash": "b767bc2db5cac34b4afb6dfdbf519776",
+    "mtime": 1796397511.391,
+    "seen": 1796397987.5716262,
+    "ast_hash": "ebf6c4f0b23b89c0cdb95d7f81f46345",
     "semantic_hash": ""
   },
   "public/images/philosophers/plato.webp": {
-    "mtime": 1793577804.459,
-    "seen": 1793578871.3227692,
-    "ast_hash": "2b48f062b4a8c6092048499c7af3cabb",
+    "mtime": 1796397510.196,
+    "seen": 1796397987.5716412,
+    "ast_hash": "f2a7f82683339dc0e02729721fcb6656",
     "semantic_hash": ""
   },
   "public/images/philosophers/rumi-160.webp": {
-    "mtime": 1793577798.064,
-    "seen": 1793578871.3227737,
-    "ast_hash": "f8197170cc2ba8f4e4a8651bb58130a9",
+    "mtime": 1796397512.34,
+    "seen": 1796397987.5716438,
+    "ast_hash": "a1b3bd7968bce489111f60abc0e73dc3",
     "semantic_hash": ""
   },
   "public/images/philosophers/rumi-320.webp": {
-    "mtime": 1793577798.44,
-    "seen": 1793578871.3227782,
-    "ast_hash": "da7d8f74c675fa842d6d7fba748a95b8",
+    "mtime": 1796397512.665,
+    "seen": 1796397987.5716472,
+    "ast_hash": "a535dafda258d261f8df249cbdc60fc5",
     "semantic_hash": ""
   },
   "public/images/philosophers/rumi-480.webp": {
-    "mtime": 1793577798.915,
-    "seen": 1793578871.3227832,
-    "ast_hash": "807f0b2d032f7267aa0f7ec4cde1649b",
+    "mtime": 1796397513.165,
+    "seen": 1796397987.5716503,
+    "ast_hash": "fb6dd1ca834bec37c94fdf8a7c214c3f",
     "semantic_hash": ""
   },
   "public/images/philosophers/rumi.webp": {
-    "mtime": 1793577799.621,
-    "seen": 1793578871.3227873,
-    "ast_hash": "baeee3e897ef69defb513b0df9057471",
+    "mtime": 1796397512.243,
+    "seen": 1796397987.5716648,
+    "ast_hash": "81df4a0f0411acb8ff3f55c8f422408e",
     "semantic_hash": ""
   },
   "public/og.png": {
@@ -2262,56 +2262,230 @@
     "semantic_hash": ""
   },
   "public/images/philosophers/al-ghazali-160.webp": {
-    "mtime": 1796389259.474,
-    "seen": 1796389678.9162662,
-    "ast_hash": "55d608df74e2bc35c614d765ec1b4688",
+    "mtime": 1796397520.436,
+    "seen": 1796397987.57146,
+    "ast_hash": "2d6904735357f7fcdfc2efe0ddfbf135",
     "semantic_hash": ""
   },
   "public/images/philosophers/al-ghazali-320.webp": {
-    "mtime": 1796389259.692,
-    "seen": 1796389678.916272,
-    "ast_hash": "acbf8b5a1d5cb1dc140d9c27cf076cf6",
+    "mtime": 1796397520.795,
+    "seen": 1796397987.5714638,
+    "ast_hash": "35d3cf97e94fa11d10c1dd9d888dff0c",
     "semantic_hash": ""
   },
   "public/images/philosophers/al-ghazali-480.webp": {
-    "mtime": 1796389260.159,
-    "seen": 1796389678.9162767,
-    "ast_hash": "2e3bad09c728cdc23207096bd3b8f04b",
+    "mtime": 1796397521.356,
+    "seen": 1796397987.5714684,
+    "ast_hash": "78cdab269f3d702e0d095d05f54cc6c9",
     "semantic_hash": ""
   },
   "public/images/philosophers/al-ghazali.webp": {
-    "mtime": 1796389259.457,
-    "seen": 1796389678.916281,
-    "ast_hash": "9858a8fdd3460237487a639d29221a55",
+    "mtime": 1796397520.336,
+    "seen": 1796397987.5715616,
+    "ast_hash": "8dce88c93dbbc26202bf850b17800de3",
     "semantic_hash": ""
   },
   "public/images/philosophers/aurelius-160.webp": {
-    "mtime": 1796389258.266,
-    "seen": 1796389678.9162858,
-    "ast_hash": "81f9dff587ddcac81540ae1920a3ab79",
+    "mtime": 1796397518.138,
+    "seen": 1796397987.571569,
+    "ast_hash": "93388643e0e985c98d5cf6fb16eb4134",
     "semantic_hash": ""
   },
   "public/images/philosophers/aurelius-320.webp": {
-    "mtime": 1796389258.587,
-    "seen": 1796389678.91629,
-    "ast_hash": "231aa3d174b3ed697dff432d35299ff1",
+    "mtime": 1796397518.556,
+    "seen": 1796397987.5715725,
+    "ast_hash": "5dec3aeaa1e4ed7d0c0059f9bf582eb6",
     "semantic_hash": ""
   },
   "public/images/philosophers/aurelius-480.webp": {
-    "mtime": 1796389258.89,
-    "seen": 1796389678.916295,
-    "ast_hash": "c45925ac00ca76bef3aaa7ec09b45858",
+    "mtime": 1796397519.203,
+    "seen": 1796397987.5715764,
+    "ast_hash": "c76021571d3eedfa62f01dd2b066dd26",
     "semantic_hash": ""
   },
   "public/images/philosophers/aurelius.webp": {
-    "mtime": 1796389258.207,
-    "seen": 1796389678.9162996,
-    "ast_hash": "362d388add273b4f2fb71e9bf0966390",
+    "mtime": 1796397518.029,
+    "seen": 1796397987.5715911,
+    "ast_hash": "194eb97f545fe10c4d896321e4c283e0",
+    "semantic_hash": ""
+  },
+  "src/components/PhilosopherPortrait.tsx": {
+    "mtime": 1796397552.613039,
+    "seen": 1796397987.5703058,
+    "ast_hash": "0440c31dd17d561b4297919ae076a049",
+    "semantic_hash": ""
+  },
+  "public/images/hero/hero-sanctuary-light-1024.webp": {
+    "mtime": 1796397525.245,
+    "seen": 1796397987.5713851,
+    "ast_hash": "d7654a9ed1f679d583f7997c50655c7e",
+    "semantic_hash": ""
+  },
+  "public/images/hero/hero-sanctuary-light-1280.webp": {
+    "mtime": 1796397528.115,
+    "seen": 1796397987.5713904,
+    "ast_hash": "5ded6e2da36b15c47413809520d57cf5",
+    "semantic_hash": ""
+  },
+  "public/images/hero/hero-sanctuary-light-640.webp": {
+    "mtime": 1796397523.387,
+    "seen": 1796397987.5713973,
+    "ast_hash": "506bbae942ad55e840f117eb9501987a",
+    "semantic_hash": ""
+  },
+  "public/images/hero/hero-sanctuary-light.webp": {
+    "mtime": 1796397522.759,
+    "seen": 1796397987.5714064,
+    "ast_hash": "91ed18a8d03348d2024aafbf940e143b",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aesop-dark-160.webp": {
+    "mtime": 1796397516.271,
+    "seen": 1796397987.571437,
+    "ast_hash": "3bee3c379d094e2c682dc224c6ca36c8",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aesop-dark-320.webp": {
+    "mtime": 1796397516.757,
+    "seen": 1796397987.5714414,
+    "ast_hash": "b8073dc64270ed8170f28e20cb935572",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aesop-dark-480.webp": {
+    "mtime": 1796397517.422,
+    "seen": 1796397987.571446,
+    "ast_hash": "dbf0a5b56c9a5e5287e4ca1e5939c48b",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aesop-dark.webp": {
+    "mtime": 1796397516.066,
+    "seen": 1796397987.5714505,
+    "ast_hash": "40322294753d301b83c5e22c60ea8f6c",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali-dark-160.webp": {
+    "mtime": 1796397520.596,
+    "seen": 1796397987.5714731,
+    "ast_hash": "099ec5d6a47b1ce0a92fde984f5dd56f",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali-dark-320.webp": {
+    "mtime": 1796397521.047,
+    "seen": 1796397987.5714777,
+    "ast_hash": "90b21895c4f9b955b66f4abbeb9f0537",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali-dark-480.webp": {
+    "mtime": 1796397521.711,
+    "seen": 1796397987.5714817,
+    "ast_hash": "4a2358f4c77e2813049d4032442ca118",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/al-ghazali-dark.webp": {
+    "mtime": 1796397520.417,
+    "seen": 1796397987.5714858,
+    "ast_hash": "d13b48b5ee9eb731b3459f8794e484fe",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-dark-160.webp": {
+    "mtime": 1796397518.325,
+    "seen": 1796397987.5715795,
+    "ast_hash": "784919941bcc95de9826721a269f5b0a",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-dark-320.webp": {
+    "mtime": 1796397518.85,
+    "seen": 1796397987.5715826,
+    "ast_hash": "94925d8204818d488559079290cc20f5",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-dark-480.webp": {
+    "mtime": 1796397519.609,
+    "seen": 1796397987.5715852,
+    "ast_hash": "b3225900bf7f99de5c953aefde65b5de",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/aurelius-dark.webp": {
+    "mtime": 1796397518.119,
+    "seen": 1796397987.571588,
+    "ast_hash": "7c11264b9523d0f267307a47c80642a4",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/dostoevsky-dark-160.webp": {
+    "mtime": 1796397514.215,
+    "seen": 1796397987.5716045,
+    "ast_hash": "1cd2c890f4b6d57d9ec68c82f6870591",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/dostoevsky-dark-320.webp": {
+    "mtime": 1796397514.645,
+    "seen": 1796397987.5716076,
+    "ast_hash": "a2ce0f14f0ed52ae81af2491726d6f98",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/dostoevsky-dark-480.webp": {
+    "mtime": 1796397515.292,
+    "seen": 1796397987.5716105,
+    "ast_hash": "be8a91a06dcdca0c9d06961213c6e9c3",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/dostoevsky-dark.webp": {
+    "mtime": 1796397514.013,
+    "seen": 1796397987.571613,
+    "ast_hash": "7d7f4e6847f7257a5f45c54576605459",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/plato-dark-160.webp": {
+    "mtime": 1796397510.609,
+    "seen": 1796397987.5716293,
+    "ast_hash": "a69d464102bcbdeed24575bbae55058a",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/plato-dark-320.webp": {
+    "mtime": 1796397511.089,
+    "seen": 1796397987.5716321,
+    "ast_hash": "5e88c89f81d89746ac22daecc82889bd",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/plato-dark-480.webp": {
+    "mtime": 1796397511.731,
+    "seen": 1796397987.5716348,
+    "ast_hash": "56f1efbef82590240ad49c9a80626fde",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/plato-dark.webp": {
+    "mtime": 1796397510.296,
+    "seen": 1796397987.571638,
+    "ast_hash": "165bf071e7ad4b1760172ded6fa8d39b",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/rumi-dark-160.webp": {
+    "mtime": 1796397512.492,
+    "seen": 1796397987.5716534,
+    "ast_hash": "0d25be5e0b18717035ee604e1e7502fc",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/rumi-dark-320.webp": {
+    "mtime": 1796397512.91,
+    "seen": 1796397987.5716562,
+    "ast_hash": "4ca5f00525db26d3ae6434b43fbd89a0",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/rumi-dark-480.webp": {
+    "mtime": 1796397513.456,
+    "seen": 1796397987.5716588,
+    "ast_hash": "6018cb03dd3dd5ea1ca0d4b61d1cb6cc",
+    "semantic_hash": ""
+  },
+  "public/images/philosophers/rumi-dark.webp": {
+    "mtime": 1796397512.321,
+    "seen": 1796397987.5716615,
+    "ast_hash": "e1f10fd99f53ab68e9f274b564bbde71",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1796389560.5601313,
-    "seen": 1796389678.9163811,
+    "mtime": 1796389704.482275,
+    "seen": 1796397987.5716803,
     "ast_hash": "9c3fe1bb82d6617b2f71fe36a595dc65",
     "semantic_hash": ""
   }

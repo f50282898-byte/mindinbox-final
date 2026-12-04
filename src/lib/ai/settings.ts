@@ -79,9 +79,9 @@ export const DEFAULT_AI_SETTINGS: AiSettings = {
     },
     nvidia: {
       models: {
-        chat: "nvidia/nemotron-3.5-lightning-30b-a3b",
-        analysis: "nvidia/nemotron-3.5-lightning-30b-a3b",
-        admin: "nvidia/nemotron-3.5-lightning-30b-a3b",
+        chat: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        analysis: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        admin: "nvidia/nemotron-3.5-super-vl-120b-a12b",
       },
     },
     // Bytez: adapter exists, key and host come from configuration.

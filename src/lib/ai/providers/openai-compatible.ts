@@ -58,8 +58,9 @@ export function createOpenAiCompatibleAdapter(opts: OpenAiCompatibleOptions): Pr
           max_tokens: call.maxOutputTokens,
           temperature: call.temperature,
           stream: true,
-          ...(opts.id === "nvidia" && call.model === "nvidia/nemotron-3.5-lightning-30b-a3b"
-            ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+          ...(opts.id === "nvidia" && call.model.startsWith("nvidia/nemotron-3.5-")
+            ? { chat_template_kwargs: { enable_thinking: false }, top_p: 0.85 }
+            : {}),
           // Ask for usage in the final frame; some providers ignore it, which is
           // why `usage()` is allowed to resolve null.
           stream_options: { include_usage: true },

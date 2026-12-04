@@ -435,7 +435,7 @@ async function generateThroughChain(args: {
       cooldownMs: args.settings.breakerCooldownMs,
     },
     maxOutputChars: args.settings.maxOutputChars,
-    temperature: 0.9,
+    temperature: 0.55,
     signal: args.signal,
   });
 
