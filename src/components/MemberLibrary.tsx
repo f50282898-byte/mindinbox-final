@@ -207,7 +207,7 @@ export function MemberLibrary({ requiredTier }: { requiredTier: Extract<Tier, "o
       <Shell requiredTier={requiredTier}>
         <LockedState
           title={definition.name}
-          message={`مستواك الحالي لا يشمل هذا المستوى. ${definition.scarcity}`}
+          message={`مستواك الحالي لا يشمل عضوية ${definition.name}. يمكنك الترقية من صفحة العضويات.`}
         />
       </Shell>
     );
@@ -227,15 +227,15 @@ export function MemberLibrary({ requiredTier }: { requiredTier: Extract<Tier, "o
         </header>
 
         <PremiumShield>
-          {/* â”€â”€ Masterclasses (Sanctum) â€” antique gold frames â”€â”€ */}
+          {/* Monthly Live Sessions & Recorded Interviews (Sanctum) */}
           {requiredTier === "sanctum" && (
             <section className="mt-12">
-              <h2 className="display-arabic mb-5 text-xl text-gold-light">المحاضرات</h2>
+              <h2 className="display-arabic mb-5 text-xl text-gold-light">الجلسات والمقابلات الشهرية</h2>
               {videos.length ? (
                 <div className="space-y-8">
                   {videos.map((item, index) => (
                     <figure key={`${item.title}-${index}`} className="gold-frame rounded-2xl p-3">
-                      <div className="aspect-video overflow-hidden rounded-xl bg-white/[0.04] border border-white/10 shadow-2xl">
+                      <div className="aspect-video overflow-hidden rounded-xl bg-surface-solid border border-hairline shadow-2xl">
                         <iframe
                           className="size-full"
                           src={safeYouTubeEmbed(item.videoUrl!)!}
@@ -257,17 +257,17 @@ export function MemberLibrary({ requiredTier }: { requiredTier: Extract<Tier, "o
                   ))}
                 </div>
               ) : (
-                <Empty>لم تُنشر محاضرات بعد.</Empty>
+                <Empty>ستُدرج تسجيلات الجلسات والمقابلات الشهرية هنا.</Empty>
               )}
             </section>
           )}
 
-          {/* â”€â”€ Sanctum community â”€â”€ */}
+          {/* Sanctum community */}
           {requiredTier === "sanctum" && (
             <section className="panel mt-12 p-6 sm:p-8">
               <h2 className="display-arabic text-xl text-gold-light">دائرة المحراب</h2>
               <p className="mt-2 text-sm text-gold-muted">
-                غرفة مقصورة لأسئلة جادة وتأملات مشتركة.
+                غرفة فلسفية مقصورة لأسئلة الأعضاء الجادة ومناقشة الموضوعات الشهرية.
               </p>
 
               <form onSubmit={publish} className="mt-6 space-y-4">
@@ -305,7 +305,7 @@ export function MemberLibrary({ requiredTier }: { requiredTier: Extract<Tier, "o
                       <p className="mt-2 text-[10px] text-ink-3">
                         {post.authorName}
                         {post.createdAt?.toDate
-                          ? ` Â· ${post.createdAt.toDate().toLocaleDateString("ar-EG")}`
+                          ? ` · ${post.createdAt.toDate().toLocaleDateString("ar-EG")}`
                           : ""}
                       </p>
                     </article>
@@ -317,10 +317,10 @@ export function MemberLibrary({ requiredTier }: { requiredTier: Extract<Tier, "o
             </section>
           )}
 
-          {/* â”€â”€ Study documents (PDF) â”€â”€ */}
+          {/* Philosophical Books & Essays Library */}
           {definition.pdfLibrary && (
             <section className="panel mt-12 p-6 sm:p-8">
-              <h2 className="display-arabic text-xl text-gold-light">المخطوطات</h2>
+              <h2 className="display-arabic text-xl text-gold-light">مكتبة الكتب والمختارات الفلسفية</h2>
               {documents.length ? (
                 <ul className="mt-5 divide-y divide-gold/10">
                   {documents.map((item, index) => (
@@ -343,13 +343,13 @@ export function MemberLibrary({ requiredTier }: { requiredTier: Extract<Tier, "o
                         className="btn-ghost shrink-0 gap-2 py-2 text-xs"
                       >
                         <Download className="size-3.5" />
-                        {busyPath === item.filePath ? "â€¦" : "تحميل"}
+                        {busyPath === item.filePath ? "…" : "تحميل الكتاب"}
                       </button>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <Empty>لا توجد مخطوطات منشورة بعد.</Empty>
+                <Empty>تُضاف الكتب والمختارات الفلسفية تباعاً للأعضاء.</Empty>
               )}
             </section>
           )}
@@ -582,7 +582,7 @@ function LockedState({ title, message }: { title: string; message: string }) {
       </h1>
       <p className="display-arabic mt-5 text-sm leading-relaxed text-gold-muted">{message}</p>
       <div className="mt-9 flex flex-wrap justify-center gap-3">
-        <Link href="/membership" className="btn-gold py-3">
+        <Link href="/pricing" className="btn-gold py-3">
           <span>راجع العضويات</span>
         </Link>
         <Link href="/wisdom" className="btn-ghost py-3">

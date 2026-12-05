@@ -167,9 +167,9 @@
 }
 .home-composer textarea {
   width: 100%;
-  resize: vertical;
+  resize: none;
   min-height: 74px;
-  max-height: 240px;
+  max-height: 220px;
   background: transparent;
   color: var(--text-1);
   font-size: 16px;
@@ -273,68 +273,45 @@
   box-shadow: var(--specular-hairline), 0 0 0 1.5px var(--accent), 0 0 18px var(--accent-quiet);
 }
 
-/* Portal Cinematography */
+/* Editorial Sanctuary Gallery Showcase */
 .home-art {
   position: relative;
-  min-height: 540px;
-  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 20px;
   overflow: hidden;
   border: 1px solid var(--border-hairline);
-  border-radius: 220px 220px 24px 24px;
-  background: radial-gradient(ellipse at 50% 42%, var(--accent-quiet), transparent 65%), var(--bg-1);
+  border-radius: 24px;
+  background: var(--surface-solid);
   box-shadow: var(--specular-hairline), var(--shadow-3);
-  padding: 46px 28px 30px;
+  padding: 24px;
 }
 .home-art-index {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-display-lat);
-  font-size: 9px;
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   color: var(--text-3);
-  padding: 25px 12px 0;
-  position: relative;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 12px;
 }
 .home-portal {
   position: relative;
   width: 100%;
-  height: 310px;
-  perspective: 900px;
-}
-.home-orbit {
-  position: absolute;
-  width: 78%;
-  aspect-ratio: 1;
-  border: 1px solid var(--border-hairline);
-  border-radius: 50%;
-  top: 15%;
-  left: 11%;
-  transform: rotateX(55deg) rotateY(-20deg);
-}
-.home-orbit::after {
-  content: "";
-  position: absolute;
-  inset: 16px;
-  border: 1px solid var(--edge-1);
-  border-radius: 50%;
 }
 .home-portal-artwork {
-  position: absolute;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -56%);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1.5px solid rgb(var(--gold) / 0.45);
-  box-shadow: 0 0 36px var(--accent-quiet), var(--shadow-3);
-  transition: all 400ms var(--ease-silk);
-  z-index: 2;
+  border: 1px solid var(--border-hairline);
   background: #0E1118;
+  transition: border-color 300ms var(--ease-silk);
 }
 [data-theme="light"] .home-portal-artwork {
   background: #F5F1E8;
@@ -343,55 +320,42 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 500ms var(--ease-silk);
 }
+.home-portal-artwork.is-portrait img {
+  object-fit: contain;
+}
 .home-portal:hover .home-portal-artwork img {
-  transform: scale(1.05);
+  transform: scale(1.02);
 }
 .home-lens-avatar {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
-.home-plinth {
-  position: absolute;
-  width: 170px;
-  height: 40px;
-  top: 80%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 1px solid var(--border-hairline);
-  border-radius: 50%;
-  background: var(--surface-2);
-  box-shadow: 0 18px 0 -1px var(--bg-1), 0 19px 0 var(--border-hairline);
-}
-.home-star {
-  position: absolute;
-  top: 16%;
-  left: 24%;
-  font-size: 30px;
-  color: var(--accent);
-  filter: drop-shadow(0 0 8px rgba(var(--gold), 0.5));
-}
 .home-art-caption {
-  text-align: center;
+  text-align: start;
   position: relative;
 }
 .home-art-caption .home-eyebrow {
-  justify-content: center;
+  justify-content: flex-start;
   font-size: 11px;
 }
 .home-art-caption p {
   font-family: var(--font-display-ar);
-  font-size: 25px;
-  line-height: 1.8;
-  margin-top: 12px;
+  font-size: 19px;
+  line-height: 1.75;
+  margin-top: 10px;
+  color: var(--text-1);
   text-wrap: balance;
 }
 .home-art-caption small {
+  display: block;
+  margin-top: 4px;
   color: var(--text-3);
   font-size: 11px;
 }
@@ -817,8 +781,8 @@
     gap: 36px;
   }
   .home-art {
-    min-height: 480px;
-    padding-inline: 18px;
+    min-height: 0;
+    padding: 20px;
   }
   .home-nav {
     gap: 20px;
@@ -857,20 +821,13 @@
     font-size: 14px;
   }
   .home-art {
-    min-height: 420px;
-    max-width: 460px;
+    max-width: 520px;
     width: 100%;
     margin-inline: auto;
-    padding-top: 24px;
-  }
-  .home-portal {
-    height: 250px;
-  }
-  .home-art-index {
-    padding-top: 20px;
+    padding: 20px;
   }
   .home-art-caption p {
-    font-size: 23px;
+    font-size: 18px;
   }
   .home-practices {
     grid-template-columns: 1fr;
@@ -976,6 +933,5 @@
 .home-portal-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+  display: block;
 }

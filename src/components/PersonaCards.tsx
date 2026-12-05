@@ -76,12 +76,6 @@ function PersonaCard({
           height={44}
           className="transition-transform duration-300 group-hover:scale-105"
         />
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-0.5 -end-0.5 flex size-4 items-center justify-center rounded-full border border-gold/40 bg-surface-solid text-[8px] text-gold-light"
-        >
-          {persona.symbol}
-        </span>
       </div>
 
       <span className="min-w-0 flex-1">

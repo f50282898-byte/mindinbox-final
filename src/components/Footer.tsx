@@ -132,14 +132,16 @@ export function Footer() {
                   {t({ ar: "الشروط", en: "Terms" })}
                 </Link>
               </li>
-              {/*
-                No refund link.
-
-                There is no payment path in this product, so there is nothing to
-                refund and no policy to state. `public/_redirects` already carries
-                `/refund /terms 301` for anyone who follows an old link; listing it
-                here as well would only offer a second route to the same dead end.
-              */}
+              <li>
+                <Link
+                  href="/refund"
+                  className={`min-h-[44px] flex items-center text-sm text-gold-muted hover:text-gold-light transition-colors ${
+                    locale === "ar" ? "display-arabic" : "display-latin"
+                  }`}
+                >
+                  {t({ ar: "سياسة الاسترداد", en: "Refund Policy" })}
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>

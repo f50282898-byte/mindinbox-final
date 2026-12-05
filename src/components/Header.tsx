@@ -12,7 +12,6 @@ import {
   Moon,
   Sun,
   Search,
-  Sparkles,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -187,7 +186,7 @@ function Brand() {
         ariaLabel={t({ ar: "الرئيسية", en: "Home" })}
         priority
       />
-      <span className={locale === "ar" ? "display-arabic text-xl font-bold text-gold-light" : "display-latin text-xl font-bold text-gold-light"}>
+          <span className={locale === "ar" ? "display-arabic text-lg font-bold text-ink-1" : "display-latin text-lg font-bold text-ink-1"}>
         {locale === "ar" ? "عقل في صندوق" : "Mind in a Box"}
       </span>
     </Link>
@@ -241,9 +240,12 @@ export function DesktopHeader() {
           <Link
             href="/pricing"
             aria-current={pathname === "/pricing" ? "page" : undefined}
-            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full border border-gold/25 bg-gold/10 text-gold-light hover:border-gold/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            className={`hidden lg:inline-flex min-h-[44px] items-center px-3.5 py-2 text-xs font-medium rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold ${
+              pathname === "/pricing"
+                ? "border-gold/60 bg-gold/15 text-gold-light"
+                : "border-gold/30 bg-surface-1 text-ink-1 hover:border-gold/60 hover:text-gold-light"
+            }`}
           >
-            <Sparkles size={13} aria-hidden="true" />
             <span>{locale === "ar" ? "العضويات" : "Membership"}</span>
           </Link>
           <Link

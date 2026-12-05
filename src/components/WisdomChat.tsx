@@ -464,7 +464,6 @@ export function WisdomChat() {
                       : "border-hairline bg-surface-solid/60 text-ink-2 hover:border-gold/35 hover:text-ink-1"
                   }`}
                 >
-                  <span aria-hidden="true">{p.symbol}</span>
                   <span>{p.nameAr}</span>
                 </button>
               ))}
@@ -603,7 +602,6 @@ export function WisdomChat() {
                             <Markdown text={message.content} />
                             {message.complete && !hasSignature && (
                               <p className="display-arabic mt-4 border-t border-hairline pt-3 text-xs text-gold-muted">
-                                <span aria-hidden="true">{msgPersona.symbol} </span>
                                 — من روح {msgPersona.nameAr}
                               </p>
                             )}
@@ -1063,7 +1061,6 @@ function Header({
             aria-haspopup="dialog"
             className="display-arabic mt-0.5 flex items-center gap-1.5 text-xs text-ink-3 transition-colors hover:text-gold-light"
           >
-            <span aria-hidden="true">{persona.symbol}</span>
             <span>{persona.nameAr}</span>
             <span className="text-ink-3">· بدّل الفيلسوف</span>
           </button>

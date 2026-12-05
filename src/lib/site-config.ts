@@ -52,56 +52,34 @@ export interface SiteConfig {
  */
 function displayPrice(usd: number): Bilingual {
   if (usd === 0) return { ar: "مجاناً", en: "Free" };
-  return { ar: `${usd} دولاراً`, en: `$${usd}` };
+  return { ar: `${usd} دولار أمريكي`, en: `$${usd} USD` };
 }
 
 /**
  * Only what the tier genuinely does NOT include.
- *
- * This deliberately lists absences, not allowances. An earlier version mapped
- * every entitlement into this list, which put "5 dialogues with the sage"
- * under the free tier's *excluded* section — the page then stated the opposite
- * of the truth. Anything a tier grants belongs under "includes"; anything it
- * withholds belongs here, phrased as an absence.
  */
 function realLimits(id: Tier): PricingLimit[] {
   const t = TIER_DEFINITIONS[id];
-  const out: PricingLimit[] = [
-    {
-      ar: t.aiAttempts === null ? "بلا حدّ للحوارات" : `${t.aiAttempts} حوارات فقط مع الحكيم`,
-      en: t.aiAttempts === null ? "No dialogue allowance" : `${t.aiAttempts} dialogues only with the sage`,
-    },
-    {
-      ar:
-        t.trackerEntries === null
-          ? "بلا حدّ للإدخالات في المتتبع"
-          : `${t.trackerEntries} إدخالات في المتتبع يومياً فقط`,
-      en:
-        t.trackerEntries === null
-          ? "No tracker allowance"
-          : `${t.trackerEntries} tracker entries per day only`,
-    },
-    {
-      ar: t.dailyAnalysis ? "بلا تحليل يومي" : "بلا تحليل يومي ولا رسم بياني",
-      en: t.dailyAnalysis ? "No daily analysis" : "No daily analysis and no chart",
-    },
-    {
-      ar: t.pdfLibrary ? "بلا مكتبة الملفات الدراسية" : "بلا مكتبة ملفات ولا محاضرات",
-      en: t.pdfLibrary ? "No study file library" : "No file library and no lectures",
-    },
-    {
-      ar: t.masterclasses ? "بلا محاضرات" : "بلا محاضرات ولا تحليل عميق",
-      en: t.masterclasses ? "No masterclasses" : "No masterclasses and no deep analysis",
-    },
-    {
-      ar: t.deepAnalysis ? "بلا تحليل عميق لأنماط التفكير" : "بلا تحليل عميق",
-      en: t.deepAnalysis ? "No deep analysis of thinking patterns" : "No deep analysis",
-    },
-    {
-      ar: t.community ? "بلا الدائرة الخاصة" : "بلا مجتمع خاص",
-      en: t.community ? "No private circle" : "No private community",
-    },
-  ];
+  const out: PricingLimit[] = [];
+
+  if (t.aiAttempts !== null) {
+    out.push({
+      ar: `محدود بـ ${t.aiAttempts} محادثات مجانية قبل الترقية`,
+      en: `Limited to ${t.aiAttempts} complimentary dialogues`,
+    });
+  }
+  if (!t.pdfLibrary) {
+    out.push({
+      ar: "لا يشمل مكتبة الكتب والمقالات الفلسفية",
+      en: "Does not include the philosophical books library",
+    });
+  }
+  if (!t.masterclasses || !t.community) {
+    out.push({
+      ar: "لا يشمل الجلسات والمقابلات الشهرية المباشرة أو دائرة المحراب",
+      en: "Does not include monthly live member sessions or the Sanctum circle",
+    });
+  }
   return out;
 }
 

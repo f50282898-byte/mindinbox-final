@@ -11,7 +11,6 @@ import {
   MessageCircle,
   NotebookPen,
 } from "lucide-react";
-import { ArtLayer } from "@/components/art/ArtLayer";
 import { ArgumentGame } from "@/components/ArgumentGame";
 import { Logo } from "@/components/Logo";
 import { LENSES, lensById } from "@/components/lenses/lensToken";
@@ -211,34 +210,31 @@ export function UtopiaHero() {
                   unoptimized
                   className="home-lens-avatar"
                 />
-                <span aria-hidden="true">{item.symbol}</span>
-                {ar ? item.nameAr : item.nameEn}
+                <span>{ar ? item.nameAr : item.nameEn}</span>
               </button>
             ))}
           </fieldset>
         </div>
 
-        {/* Cinematography Portal Art */}
+        {/* Editorial Sanctuary Showcase */}
         <aside
           className="home-art"
           aria-label={ar ? "مساحة للتأمل" : "A space for reflection"}
         >
-          <ArtLayer id="colonnade" opacity={0.16} eager={true} />
           <div className="home-art-index" aria-hidden="true">
-            <span>MI / 01</span>
-            <span>THE INNER WORLD</span>
+            <span>{lens ? lens.nameEn.toUpperCase() : "MI / 01"}</span>
+            <span>{lens ? (ar ? lens.epithetAr : lens.nameEn) : "THE INNER WORLD"}</span>
           </div>
 
-          <div className="home-portal" aria-hidden="true">
-            <div className="home-orbit" />
-            <div className="home-portal-artwork">
+          <div className="home-portal">
+            <div className={`home-portal-artwork ${lens ? "is-portrait" : ""}`}>
               {lens ? (
                 <PhilosopherPortrait
                   id={lens.id}
                   alt={ar ? lens.nameAr : lens.nameEn}
-                  size={320}
-                  width={200}
-                  height={200}
+                  size={480}
+                  width={420}
+                  height={420}
                   eager
                   className="home-portal-img"
                 />
@@ -247,22 +243,22 @@ export function UtopiaHero() {
                   <source
                     srcSet="/images/hero/hero-sanctuary-light-640.avif 640w, /images/hero/hero-sanctuary-light-1024.avif 1024w"
                     type="image/avif"
-                    sizes="(max-width: 768px) 180px, 240px"
+                    sizes="(max-width: 768px) 92vw, 480px"
                   />
                   <source
                     srcSet="/images/hero/hero-sanctuary-light-640.webp 640w, /images/hero/hero-sanctuary-light-1024.webp 1024w"
                     type="image/webp"
-                    sizes="(max-width: 768px) 180px, 240px"
+                    sizes="(max-width: 768px) 92vw, 480px"
                   />
                   <img
                     src="/images/hero/hero-sanctuary-light-640.webp"
                     alt={
                       ar
-                        ? "المحراب الفلسفي — اعرف نفسك"
-                        : "The Philosophical Sanctuary — Know Thyself"
+                        ? "مكتب التأمل الهادئ — دفتر وقلم في ضوء الصباح"
+                        : "Quiet study desk — open notebook and fountain pen in morning light"
                     }
-                    width={200}
-                    height={200}
+                    width={640}
+                    height={480}
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
@@ -274,22 +270,22 @@ export function UtopiaHero() {
                   <source
                     srcSet="/images/hero/hero-sanctuary-640.avif 640w, /images/hero/hero-sanctuary-1024.avif 1024w"
                     type="image/avif"
-                    sizes="(max-width: 768px) 180px, 240px"
+                    sizes="(max-width: 768px) 92vw, 480px"
                   />
                   <source
                     srcSet="/images/hero/hero-sanctuary-640.webp 640w, /images/hero/hero-sanctuary-1024.webp 1024w"
                     type="image/webp"
-                    sizes="(max-width: 768px) 180px, 240px"
+                    sizes="(max-width: 768px) 92vw, 480px"
                   />
                   <img
                     src="/images/hero/hero-sanctuary-640.webp"
                     alt={
                       ar
-                        ? "المحراب الفلسفي — اعرف نفسك"
-                        : "The Philosophical Sanctuary — Know Thyself"
+                        ? "مكتب التأمل الهادئ — دفتر وقلم في سكون الليل"
+                        : "Quiet study desk — open notebook and fountain pen at night"
                     }
-                    width={200}
-                    height={200}
+                    width={640}
+                    height={480}
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
@@ -298,8 +294,6 @@ export function UtopiaHero() {
                 </picture>
               )}
             </div>
-            <div className="home-plinth" />
-            <span className="home-star">✦</span>
           </div>
 
           <div className="home-art-caption" aria-live="polite">
@@ -314,10 +308,29 @@ export function UtopiaHero() {
             </span>
             <p>
               {ar
-                ? (lens?.lineAr ?? "امنح أفكارك مساحة لتتّسع.")
-                : "Give your thoughts room to unfold."}
+                ? (lens?.lineAr ?? "رسائل فلسفية مكتوبة بروح حكماء التاريخ، ومفكرة تحفظ أسئلتك بعيداً عن صخب الشبكات.")
+                : "Philosophical letters in timeless voices, paired with a private journal and live member dialogues."}
             </p>
             {ar && lens?.lineIsQuote && <small>{lens.attributionAr}</small>}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3.5 text-xs text-ink-3">
+              <span>
+                {ar
+                  ? "ستة فلاسفة · حوار ومناظرة · دائرة أعضاء"
+                  : "Six sages · Deep debate · Private circle"}
+              </span>
+              <Link
+                href={lens ? `/wisdom?philosopher=${lens.id}` : "/pricing"}
+                className="font-semibold text-gold-light hover:underline underline-offset-4"
+              >
+                {lens
+                  ? ar
+                    ? `حاور ${lens.nameAr}`
+                    : `Speak with ${lens.nameEn}`
+                  : ar
+                  ? "تعرّف على العضويات"
+                  : "Explore membership"}
+              </Link>
+            </div>
           </div>
         </aside>
       </section>
@@ -467,8 +480,10 @@ export function UtopiaHero() {
             ? "عقل في صندوق — مساحة للتفكير، على مهل."
             : "Mind in a Box — space to think, at your own pace."}
         </span>
-        <Link href="/privacy">{ar ? "خصوصيتك" : "Your privacy"}</Link>
         <Link href="/pricing">{ar ? "العضويات" : "Membership"}</Link>
+        <Link href="/refund">{ar ? "الاسترداد" : "Refund policy"}</Link>
+        <Link href="/privacy">{ar ? "خصوصيتك" : "Your privacy"}</Link>
+        <Link href="/terms">{ar ? "الشروط" : "Terms"}</Link>
       </footer>
     </div>
   );

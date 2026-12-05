@@ -25,16 +25,16 @@ const DEEP_LINKS = [
     href: "/oracle",
     ar: "العرّاف",
     en: "The Oracle",
-    bodyAr: "المكتبة الدراسية: ملفات PDF تُقرأ على مهل.",
-    bodyEn: "The study library: PDF material to read slowly.",
+    bodyAr: "مكتبة الكتب والمقالات الفلسفية المختارة لتُقرأ على مهل.",
+    bodyEn: "Curated philosophical books and essays to read slowly.",
   },
   {
     tiers: ["sanctum"] as const,
     href: "/sanctum",
     ar: "المحراب",
     en: "The Sanctum",
-    bodyAr: "المكتبة الخاصة، والمحاضرات، والتحليل العميق.",
-    bodyEn: "The private library, lectures, and deep analysis.",
+    bodyAr: "الدائرة الفلسفية الخاصة، والمقابلات الشهرية المباشرة، والتأمل العميق.",
+    bodyEn: "The private circle, monthly live sessions, and deep reflection.",
   },
 ];
 

@@ -602,8 +602,14 @@
   }
 
   .field {
-    @apply w-full rounded-2xl border border-gold/20 bg-black/60 px-5 py-4 text-ink-1
+    @apply w-full rounded-2xl border px-5 py-4 text-ink-1
       placeholder:text-ink-3 transition-colors;
+    background-color: var(--surface-solid);
+    border-color: var(--border-hairline);
+  }
+  .field::placeholder {
+    color: var(--text-3);
+    opacity: 0.9;
   }
   .field:focus {
     @apply border-gold/70 outline-none ring-1 ring-gold/40;

@@ -269,7 +269,7 @@ export function Dialogue() {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="هل الحرّية ممكنة، أم أنها أثر سببي لا أكثر؟"
-            className="field w-full resize-y py-3"
+            className="field w-full resize-none py-3"
           />
 
           <h2 className="display-arabic mb-3 mt-7 text-sm font-semibold text-gold-light">
@@ -368,7 +368,6 @@ export function Dialogue() {
                   </span>
                 )}
                 <span>{persona?.nameAr}</span>
-                <span aria-hidden="true" className="text-gold text-xs">{persona?.symbol}</span>
               </h2>
               {empty ? (
                 /* Reserved height, so the arrival of the first token moves nothing.
