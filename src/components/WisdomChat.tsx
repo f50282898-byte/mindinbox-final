@@ -553,9 +553,6 @@ export function WisdomChat() {
             {active.messages.map((message) => {
               const isUser = message.role === "user";
               const msgPersona = getPersona(message.personaId ?? active.personaId);
-              const hasSignature =
-                message.content.includes(msgPersona.nameAr) &&
-                /(?:—|-|بقلم|من روح)\s*[^\n]*$/.test(message.content.trim());
 
               return (
                 <li
@@ -600,11 +597,6 @@ export function WisdomChat() {
                         {message.content.trim().length > 0 ? (
                           <div className="text-[1rem] leading-[2]">
                             <Markdown text={message.content} />
-                            {message.complete && !hasSignature && (
-                              <p className="display-arabic mt-4 border-t border-hairline pt-3 text-xs text-gold-muted">
-                                — من روح {msgPersona.nameAr}
-                              </p>
-                            )}
                           </div>
                         ) : (
                           <div className="flex items-center gap-2.5 text-ink-3 py-1">

@@ -379,10 +379,7 @@ export async function POST(request: Request) {
   const { messages, sanitised } = buildMessages({
     system: buildSystemPrompt({
       persona,
-      extraRules: [
-        `حافظ على البصمة الفكرية الخاصة بـ ${persona.nameAr} وكأنه حكيم معاصر يعيش معنا اليوم، واختم رسالتك بتوقيعٍ وجيز يحمل روحه واسمه.`,
-        dialectDirective(lastUserTurn),
-      ],
+      closingDirective: dialectDirective(lastUserTurn),
     }),
     turns,
   });
@@ -409,7 +406,7 @@ export async function POST(request: Request) {
         cooldownMs: settings.breakerCooldownMs,
       },
       maxOutputChars: settings.maxOutputChars,
-      temperature: 0.52,
+      temperature: 0.46,
       signal: quotaAbort.signal,
     });
 

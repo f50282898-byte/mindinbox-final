@@ -3,7 +3,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { Tier } from "./tiers";
-import { TIER_ORDER } from "./tiers";
 
 export type EntryKind = "habit" | "thought" | "time";
 

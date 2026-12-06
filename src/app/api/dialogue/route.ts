@@ -311,7 +311,6 @@ export async function POST(request: Request): Promise<Response> {
           system: [
             buildSystemPrompt({
               persona: speaker.persona ?? getPersona(DEFAULT_PERSONA_ID),
-              extraRules: [dialectDirective(parsed.question)],
             }),
             buildTurnPrompt({
               transcript: transcriptSoFar,
@@ -319,6 +318,7 @@ export async function POST(request: Request): Promise<Response> {
               round: parsed.round,
               rounds: FULL_ROUNDS,
             }),
+            dialectDirective(parsed.question),
           ].join("\n\n"),
           turns: [{ role: "user", content: parsed.question }],
         });

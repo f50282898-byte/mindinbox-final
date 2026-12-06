@@ -255,8 +255,8 @@ export function UtopiaHero() {
                     src="/images/hero/hero-sanctuary-light-640.webp"
                     alt={
                       ar
-                        ? "مكتب التأمل الهادئ — دفتر وقلم في ضوء الصباح"
-                        : "Quiet study desk — open notebook and fountain pen in morning light"
+                        ? "المدينة الفاضلة — ملاذ هادئ للتأمل الفلسفي"
+                        : "The Virtuous City — calm horizon for philosophical reflection"
                     }
                     width={640}
                     height={480}
@@ -282,8 +282,8 @@ export function UtopiaHero() {
                     src="/images/hero/hero-sanctuary-640.webp"
                     alt={
                       ar
-                        ? "مكتب التأمل الهادئ — دفتر وقلم في سكون الليل"
-                        : "Quiet study desk — open notebook and fountain pen at night"
+                        ? "المدينة الفاضلة — ملاذ هادئ للتأمل الفلسفي ليلاً"
+                        : "The Virtuous City — calm horizon for reflection at night"
                     }
                     width={640}
                     height={480}

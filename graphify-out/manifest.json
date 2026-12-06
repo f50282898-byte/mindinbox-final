@@ -372,9 +372,9 @@
     "semantic_hash": "917a8f42240e0cbc8ba640d7f996d120"
   },
   "src/app/api/ai/route.ts": {
-    "mtime": 1796515759.6102054,
-    "seen": 1796516188.6960213,
-    "ast_hash": "f8018224897680cf371b3a4f4fab0733",
+    "mtime": 1796518024.721662,
+    "seen": 1796518238.2984846,
+    "ast_hash": "2cf7cc9c545fb72b513ee455529d3efa",
     "semantic_hash": ""
   },
   "src/app/api/auth/entitlements/route.ts": {
@@ -390,9 +390,9 @@
     "semantic_hash": "b34a51d4f667becc47c1b26b881ad75c"
   },
   "src/app/api/dialogue/route.ts": {
-    "mtime": 1796515759.690819,
-    "seen": 1796516188.6960437,
-    "ast_hash": "41e92ab87dae837a5fe88614477f2203",
+    "mtime": 1796518024.856195,
+    "seen": 1796518238.2984996,
+    "ast_hash": "941c5970ad9e8080a5a81020835840c0",
     "semantic_hash": ""
   },
   "src/app/api/quotes/card/route.ts": {
@@ -432,10 +432,10 @@
     "semantic_hash": "1407db5227b4fa56007b7bfc52d2393a"
   },
   "src/app/journal/page.tsx": {
-    "mtime": 1795952248.9490385,
-    "seen": 1796389678.9145315,
-    "ast_hash": "23ded9bc73fff7df8c304a46c565417a",
-    "semantic_hash": "23ded9bc73fff7df8c304a46c565417a"
+    "mtime": 1796518024.104849,
+    "seen": 1796518238.2985253,
+    "ast_hash": "0e2c9afd82300c3fd812536c4a204d99",
+    "semantic_hash": ""
   },
   "src/app/layout.tsx": {
     "mtime": 1796515909.3303156,
@@ -690,9 +690,9 @@
     "semantic_hash": "8093c9b48abfc81ce07625b103ae7b4f"
   },
   "src/components/UtopiaHero.tsx": {
-    "mtime": 1796515896.1583061,
-    "seen": 1796516188.6963346,
-    "ast_hash": "4ed05bb103a423199ed6432bc80974fa",
+    "mtime": 1796518040.034517,
+    "seen": 1796518238.2986822,
+    "ast_hash": "b6abdb46d30eeae717c051efd33fb7f3",
     "semantic_hash": ""
   },
   "src/components/ViewTransitions.tsx": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "src/components/WisdomChat.tsx": {
-    "mtime": 1796514144.4587789,
-    "seen": 1796514513.4288266,
-    "ast_hash": "d327242bf2a598da8766ed25ca591e22",
+    "mtime": 1796518039.5665057,
+    "seen": 1796518238.298688,
+    "ast_hash": "223e1c59ea839525b14a0e743da85dc4",
     "semantic_hash": ""
   },
   "src/components/admin/AdminGate.tsx": {
@@ -762,15 +762,9 @@
     "semantic_hash": ""
   },
   "src/components/journal/JournalApp.tsx": {
-    "mtime": 1796515976.0481153,
-    "seen": 1796516188.6963909,
-    "ast_hash": "bb586177180738e0547565de0a2a026a",
-    "semantic_hash": ""
-  },
-  "src/components/journal/NoteDrawer.tsx": {
-    "mtime": 1796515825.201922,
-    "seen": 1796516188.6963956,
-    "ast_hash": "f7547cf789d361aee91dc489ee3265a3",
+    "mtime": 1796518024.2853715,
+    "seen": 1796518238.2987187,
+    "ast_hash": "b86a52c02146eb97fc9ee5731e527ab3",
     "semantic_hash": ""
   },
   "src/components/journal/design-tokens.ts": {
@@ -888,9 +882,9 @@
     "semantic_hash": "a7ef811912c8c9165a45e875626e6369"
   },
   "src/lib/ai/dialogue-prompts.ts": {
-    "mtime": 1796397446.0553825,
-    "seen": 1796397987.5704646,
-    "ast_hash": "28abb5bfc3939282dff5e4c04308ce90",
+    "mtime": 1796518025.0400064,
+    "seen": 1796518238.2988155,
+    "ast_hash": "9ffedf5c858129b867d8dbbcf174313e",
     "semantic_hash": ""
   },
   "src/lib/ai/dialogue-types.ts": {
@@ -918,9 +912,9 @@
     "semantic_hash": ""
   },
   "src/lib/ai/prompts.ts": {
-    "mtime": 1796515712.1753623,
-    "seen": 1796516188.69654,
-    "ast_hash": "f6687d4af0d77e8195b1e73a4b52311a",
+    "mtime": 1796518024.4212594,
+    "seen": 1796518238.2988377,
+    "ast_hash": "a24b91a81ecd1370170ba0ff3f4cc0db",
     "semantic_hash": ""
   },
   "src/lib/ai/providers/anthropic.ts": {
@@ -948,9 +942,9 @@
     "semantic_hash": "950ce3ec45447a0adf3916b73a6830fa"
   },
   "src/lib/ai/providers/openai-compatible.ts": {
-    "mtime": 1796397424.4356039,
-    "seen": 1796397987.5705228,
-    "ast_hash": "4c01adca802572d112745482417f5a3f",
+    "mtime": 1796518025.205515,
+    "seen": 1796518238.2988863,
+    "ast_hash": "1496a3490832d0d941822500dab8df45",
     "semantic_hash": ""
   },
   "src/lib/ai/safety/injection.ts": {
@@ -1434,10 +1428,10 @@
     "semantic_hash": ""
   },
   "src/lib/store.ts": {
-    "mtime": 1793053365.5478835,
-    "seen": 1793574983.8371863,
-    "ast_hash": "8efed4820cac6a4e13d530cf77882f74",
-    "semantic_hash": "8efed4820cac6a4e13d530cf77882f74"
+    "mtime": 1796518040.317855,
+    "seen": 1796518238.2991667,
+    "ast_hash": "2567e611b2fc65a7e2631919b4a13a6f",
+    "semantic_hash": ""
   },
   "src/lib/stream-client.ts": {
     "mtime": 1791057464.703796,
@@ -1974,9 +1968,9 @@
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-1024.webp": {
-    "mtime": 1796514178.144,
-    "seen": 1796514513.4295554,
-    "ast_hash": "e3c58779658022a7c94eed3065271df7",
+    "mtime": 1796518062.836,
+    "seen": 1796518238.2994864,
+    "ast_hash": "76bcb1bfc2c543971ea61253d5c533a3",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-1280.webp": {
@@ -1986,9 +1980,9 @@
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-640.webp": {
-    "mtime": 1796514179.293,
-    "seen": 1796514513.4295611,
-    "ast_hash": "a4f955c05580fdc66ac650fe8960ee60",
+    "mtime": 1796518064.176,
+    "seen": 1796518238.2994928,
+    "ast_hash": "c2e3d15b3ae81ba5d103da78176fcccd",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary.webp": {
@@ -2100,9 +2094,9 @@
     "semantic_hash": ""
   },
   "public/og.png": {
-    "mtime": 1793604696.349,
-    "seen": 1793615142.9387193,
-    "ast_hash": "cd61e7b4f2188c57a844117284ee14aa",
+    "mtime": 1796518065.027,
+    "seen": 1796518238.2996755,
+    "ast_hash": "351b93bb1e0cd7e076a0c6eab4eb9b44",
     "semantic_hash": ""
   },
   "src/lib/theme-bootstrap.ts": {
@@ -2316,9 +2310,9 @@
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-light-1024.webp": {
-    "mtime": 1796514177.481,
-    "seen": 1796514513.4295645,
-    "ast_hash": "117819f311cdbb553441da046c64ae72",
+    "mtime": 1796518061.992,
+    "seen": 1796518238.299496,
+    "ast_hash": "072db41a0c70ab07be8a2fc4197a2dae",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-light-1280.webp": {
@@ -2328,9 +2322,9 @@
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-light-640.webp": {
-    "mtime": 1796514178.87,
-    "seen": 1796514513.4295707,
-    "ast_hash": "466fa23a45e718289732f2e9c35e232c",
+    "mtime": 1796518063.726,
+    "seen": 1796518238.2995024,
+    "ast_hash": "e2cd37f95551c1e5faa808e893ec54e0",
     "semantic_hash": ""
   },
   "public/images/hero/hero-sanctuary-light.webp": {
@@ -2532,9 +2526,9 @@
     "semantic_hash": ""
   },
   "src/lib/ai/dialect.ts": {
-    "mtime": 1796516036.7435489,
-    "seen": 1796516188.6964896,
-    "ast_hash": "a4dcedae2412cefe9544a07463258f3c",
+    "mtime": 1796518024.5559695,
+    "seen": 1796518238.2987988,
+    "ast_hash": "167072d640e2851aa68dde06f3e493b5",
     "semantic_hash": ""
   },
   "public/favicon/favicon-192x192.png": {
