@@ -98,23 +98,33 @@ export function QuotesApp() {
         </p>
       </header>
 
-      {/* â”€â”€ Quote of the day â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* Quote of the day */}
       {quoteOfTheDay && (
-        <section className="gold-frame glass mb-10 rounded-2xl p-6">
+        <section className="gold-frame glass mb-10 rounded-3xl p-6 sm:p-7">
           <h2 className="display-arabic mb-4 text-xs tracking-widest text-ink-3">
             اقتباس اليوم
           </h2>
-          <blockquote dir="auto" className="display-arabic text-lg leading-loose text-gold-light">
+          <blockquote dir="auto" className="display-arabic text-xl leading-loose text-ink-1">
             {quoteOfTheDay.textAr}
           </blockquote>
-          <p className="display-arabic mt-4 text-sm text-gold-muted">
-            {quoteOfTheDay.philosopherAr}
-          </p>
-          {/* The source is never optional, and never behind a control. */}
-          <p className="mt-1 text-xs text-ink-3">
-            {quoteOfTheDay.workEn}, {quoteOfTheDay.locator} — ترجمة{" "}
-            {quoteOfTheDay.translator}
-          </p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="display-arabic text-sm font-semibold text-gold-light">
+                {quoteOfTheDay.philosopherAr}
+              </p>
+              {/* The source is never optional, and never behind a control. */}
+              <p className="mt-1 text-xs text-ink-3">
+                {quoteOfTheDay.workEn}, {quoteOfTheDay.locator} — ترجمة{" "}
+                {quoteOfTheDay.translator}
+              </p>
+            </div>
+            <Link
+              href={`/wisdom?philosopher=${quoteOfTheDay.philosopherId}&q=${encodeURIComponent(`أريد أن نناقش هذا الاقتباس ونطبّقه على حياتي اليوم: «${quoteOfTheDay.textAr}»`)}`}
+              className="btn-ghost min-h-[40px] px-4 py-2 text-xs font-semibold"
+            >
+              ناقش الاقتباس مع {quoteOfTheDay.philosopherAr}
+            </Link>
+          </div>
         </section>
       )}
 
@@ -341,14 +351,21 @@ function QuoteCard({
       </details>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
+        <Link
+          href={`/wisdom?philosopher=${quote.philosopherId}&q=${encodeURIComponent(`تأمّل معي هذا القول في واقعنا اليوم: «${quote.textAr}»`)}`}
+          className="inline-flex min-h-[40px] items-center rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-semibold text-gold-light transition-colors hover:border-gold/70"
+        >
+          ناقشه مع {quote.philosopherAr}
+        </Link>
+
         <button
           type="button"
           onClick={onToggleFavourite}
           aria-pressed={favourite}
-          className={`display-arabic flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-colors ${
+          className={`display-arabic flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-colors ${
             favourite
               ? "border-gold/60 bg-gold/20 text-gold-light"
-              : "border-gold/20 text-gold-muted hover:border-gold/45"
+              : "border-hairline text-ink-2 hover:border-gold/45 hover:text-ink-1"
           }`}
         >
           <Heart className={`size-3.5 ${favourite ? "fill-current" : ""}`} />
@@ -359,14 +376,14 @@ function QuoteCard({
           type="button"
           onClick={() => void download()}
           disabled={busy}
-          className="btn-ghost px-4 py-2 text-xs disabled:opacity-40"
+          className="btn-ghost min-h-[40px] px-4 py-2 text-xs disabled:opacity-40"
         >
           {isMember ? "نزّل البطاقة" : "معاينة البطاقة"}
         </button>
 
         {!isMember && (
           <Link
-            href="/enter?mode=signup"
+            href="/pricing"
             className="display-arabic text-[0.7rem] text-ink-3 underline underline-offset-4 hover:text-gold-light"
           >
             بلا علامة مائية للعضوية

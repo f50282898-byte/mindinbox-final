@@ -5,9 +5,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
+  Compass,
+  Crown,
+  Menu,
   MessageSquare,
   NotebookPen,
   Activity,
+  Quote,
   User,
   Moon,
   Sun,
@@ -19,6 +23,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useLocale } from "@/lib/i18n";
 import { Logo } from "@/components/Logo";
+import { InstallAppButton } from "@/components/PwaInstallProvider";
 import { desktopPrimary, FALLBACK_NAV } from "@/lib/nav";
 
 // Backwards-compatible export for any consumers importing MobileBottomBar from Header
@@ -220,16 +225,23 @@ export function DesktopHeader() {
                 key={item.id}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="min-h-[44px] inline-flex items-center px-3.5 py-2 text-sm rounded-xl transition-colors"
+                className="min-h-[44px] inline-flex items-center px-3 py-2 text-sm rounded-xl transition-colors"
               >
                 {item.label[locale]}
               </Link>
             );
           })}
           <Link
+            href="/quotes"
+            aria-current={pathname === "/quotes" ? "page" : undefined}
+            className="hidden lg:inline-flex min-h-[44px] items-center px-3 py-2 text-sm rounded-xl transition-colors"
+          >
+            {locale === "ar" ? "الأقوال" : "Quotes"}
+          </Link>
+          <Link
             href="/paths"
             aria-current={pathname === "/paths" ? "page" : undefined}
-            className="min-h-[44px] inline-flex items-center px-3.5 py-2 text-sm rounded-xl transition-colors"
+            className="min-h-[44px] inline-flex items-center px-3 py-2 text-sm rounded-xl transition-colors"
           >
             {locale === "ar" ? "المسارات" : "Paths"}
           </Link>
@@ -237,6 +249,7 @@ export function DesktopHeader() {
 
         <div className="flex items-center gap-2">
           <SearchTrigger />
+          <InstallAppButton compact className="hidden xl:inline-flex" />
           <Link
             href="/pricing"
             aria-current={pathname === "/pricing" ? "page" : undefined}
@@ -273,15 +286,104 @@ export function DesktopHeader() {
  * Tests strictly expect: header.studio-header.md:hidden
  */
 export function MobileHeader() {
+  const { locale } = useLocale();
+  const pathname = usePathname();
+  const { user } = useAuth();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const ar = locale === "ar";
+
+  const drawerLinks = [
+    { href: "/wisdom", icon: BookOpen, label: ar ? "الحكمة · حوار الفلاسفة" : "Wisdom · Philosopher AI" },
+    { href: "/dialogue", icon: MessageSquare, label: ar ? "الحوار · المناظرة الثلاثية" : "Dialogue · 3-Round Debate" },
+    { href: "/journal", icon: NotebookPen, label: ar ? "المفكرة · استوديو الكتابة" : "Journal · Writing Studio" },
+    { href: "/tracker", icon: Activity, label: ar ? "المتتبع والتحليل اليومي" : "Tracker & Daily AI Brief" },
+    { href: "/quotes", icon: Quote, label: ar ? "الأقوال الموثّقة" : "Verified Quotes" },
+    { href: "/paths", icon: Compass, label: ar ? "المسارات" : "Paths" },
+    { href: "/pricing", icon: Crown, label: ar ? "العضويات والأسعار" : "Membership & Pricing" },
+    { href: user ? "/account" : "/enter", icon: User, label: user ? (ar ? "حسابي واشتراكي" : "My Account") : (ar ? "تسجيل الدخول" : "Sign In") },
+  ];
+
   return (
-    <header className="studio-header md:hidden">
-      <div className="studio-header-inner flex items-center justify-between">
-        <Brand />
-        <div className="flex items-center gap-1.5">
-          <SearchTrigger />
-          <AppearanceControls />
+    <>
+      <header className="studio-header md:hidden">
+        <div className="studio-header-inner flex items-center justify-between">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label={ar ? "دليل الخدمات" : "Services menu"}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-hairline bg-surface-1 text-ink-1 hover:border-gold/50"
+            >
+              <Menu size={18} aria-hidden="true" />
+            </button>
+            <Brand />
+          </div>
+          <div className="flex items-center gap-1">
+            <SearchTrigger />
+            <AppearanceControls />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {drawerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={ar ? "خدمات عقل في صندوق" : "Mind in a Box services"}
+          className="fixed inset-0 z-[65] flex md:hidden"
+        >
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setDrawerOpen(false)}
+            aria-hidden="true"
+          />
+          <nav className="relative z-10 flex h-full w-80 max-w-[86vw] flex-col border-e border-hairline bg-surface-solid p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-hairline pb-4">
+              <div className="flex items-center gap-2.5">
+                <Logo size={28} />
+                <span className="display-arabic text-base font-bold text-ink-1">
+                  {ar ? "خدمات الملاذ" : "Sanctuary Services"}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label={ar ? "إغلاق" : "Close"}
+                className="flex size-10 items-center justify-center rounded-full border border-hairline text-ink-2 hover:text-ink-1"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <ul className="mt-4 flex flex-1 flex-col gap-1.5 overflow-y-auto">
+              {drawerLinks.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(item.href + "/");
+                const ItemIcon = item.icon;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setDrawerOpen(false)}
+                      className={`flex min-h-[46px] items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm transition-colors ${
+                        active
+                          ? "border border-gold/50 bg-gold/12 font-semibold text-gold-light"
+                          : "text-ink-1 hover:bg-surface-1"
+                      }`}
+                    >
+                      <ItemIcon className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                      <span className="display-arabic truncate">{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-4 border-t border-hairline pt-4">
+              <InstallAppButton className="w-full justify-center" />
+            </div>
+          </nav>
+        </div>
+      )}
+    </>
   );
 }

@@ -5,6 +5,7 @@ import { runChain } from "@/lib/ai/chain";
 import { usableChain } from "@/lib/ai/providers";
 import { DEFAULT_PERSONA_ID, getPersona, PERSONAS } from "@/lib/ai/personas";
 import { buildSystemPrompt } from "@/lib/ai/prompts";
+import { dialectDirective } from "@/lib/ai/dialect";
 import { applyRemoteAiSettings, resolveAiSettings, type AiSettings } from "@/lib/ai/settings";
 import { jsonError, sseResponse } from "@/lib/ai/http";
 import { buildMessages } from "@/lib/ai/safety/injection";
@@ -308,7 +309,10 @@ export async function POST(request: Request): Promise<Response> {
         const { messages } = buildMessages({
           // The persona's own voice, then the rules that make a debate possible.
           system: [
-            buildSystemPrompt({ persona: speaker.persona ?? getPersona(DEFAULT_PERSONA_ID) }),
+            buildSystemPrompt({
+              persona: speaker.persona ?? getPersona(DEFAULT_PERSONA_ID),
+              extraRules: [dialectDirective(parsed.question)],
+            }),
             buildTurnPrompt({
               transcript: transcriptSoFar,
               question: parsed.question,

@@ -5,6 +5,7 @@ import { auth, db, paths } from "@/lib/firebase";
 import { useSession, useSessionTelemetry } from "@/lib/session";
 import { useAppStore } from "@/lib/store";
 import { sanitizePricing } from "@/lib/tiers";
+import { PwaInstallProvider } from "@/components/PwaInstallProvider";
 import { doc, getDoc } from "firebase/firestore";
 
 /**
@@ -53,9 +54,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [setPricing]);
 
   return (
-    <>
+    <PwaInstallProvider>
       {children}
       {uid && auth && <span className="sr-only">مسجّل الدخول.</span>}
-    </>
+    </PwaInstallProvider>
   );
 }

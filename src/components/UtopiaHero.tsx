@@ -16,6 +16,7 @@ import { Logo } from "@/components/Logo";
 import { LENSES, lensById } from "@/components/lenses/lensToken";
 import { useLocale } from "@/lib/i18n";
 import { AppearanceControls } from "@/components/Header";
+import { InstallAppButton } from "@/components/PwaInstallProvider";
 import { useTheme } from "@/components/ThemeProvider";
 import { PhilosopherPortrait } from "@/components/PhilosopherPortrait";
 
@@ -358,6 +359,93 @@ export function UtopiaHero() {
             <Arrow size={18} aria-hidden="true" className="practice-arrow" />
           </Link>
         ))}
+      </section>
+
+      {/* Hairline Divider */}
+      <div className="home-section-rule" aria-hidden="true" />
+
+      {/* Connected Sanctuary Ecosystem */}
+      <section
+        className="home-ecosystem"
+        aria-labelledby="ecosystem-heading"
+      >
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <p className="home-eyebrow">
+              {ar ? "منظومة مترابطة متكاملة" : "CONNECTED SANCTUARY ECOSYSTEM"}
+            </p>
+            <h2 id="ecosystem-heading" className="display-arabic mt-2 text-2xl sm:text-3xl font-bold text-ink-1">
+              {ar
+                ? "كل خدمة داخل الملاذ تغذّي الأخرى"
+                : "Every tool inside the sanctuary feeds the rest"}
+            </h2>
+            <p className="display-arabic mt-2 text-sm leading-relaxed text-ink-2">
+              {ar
+                ? "حوار الفلاسفة، المناظرات، المفكرة الخاصة، المتتبع اليومي، والأقوال الموثّقة متصلة بالذكاء الاصطناعي في تدفّق واحد."
+                : "Dialogue, debates, journal, daily tracker, verified quotes, and member library work together in one calm workflow."}
+            </p>
+          </div>
+          <InstallAppButton />
+        </div>
+
+        <div className="home-ecosystem-grid">
+          {[
+            {
+              href: "/wisdom",
+              tag: ar ? "٠١ · الحوار المباشر" : "01 · AI DIALOGUE",
+              title: ar ? "ستة فلاسفة بروح العصر الحديث" : "Six contemporary philosopher voices",
+              desc: ar
+                ? "يتحدث الفيلسوف بلهجتك وثقافة عصرنا اليوم في محادثات مستقلة تحفظ سياقك وتفهم قلقك المعاصر."
+                : "Each philosopher mirrors your language and addresses modern life with living insight across multiple threads.",
+            },
+            {
+              href: "/dialogue",
+              tag: ar ? "٠٢ · المناظرة الثلاثية" : "02 · DIALOGUE",
+              title: ar ? "عقلان مختلفان حول قرارك" : "Two opposing minds on your question",
+              desc: ar
+                ? "اختر فيلسوفين يتناظران أمامك في ثلاث جولات متتابعة، مع خلاصة محايدة توضّح موضع الخلاف والاتفاق."
+                : "Watch two thinkers debate across three rounds followed by an impartial synthesis.",
+            },
+            {
+              href: "/journal",
+              tag: ar ? "٠٣ · استوديو الكتابة" : "03 · JOURNAL",
+              title: ar ? "مفكرة خاصة بقوالب فلسفية" : "Private writing studio with templates",
+              desc: ar
+                ? "اكتب في الوضعين الصباحي والليلي باستخدام قوالب رواقية وتأملية، وأرسل أي ملاحظة بضغطة واحدة إلى الحكيم."
+                : "Reflect using morning/evening templates and send any entry directly to a philosopher for discussion.",
+            },
+            {
+              href: "/tracker",
+              tag: ar ? "٠٤ · التحليل اليومي" : "04 · DAILY BRIEF",
+              title: ar ? "متتبع الوعي وقراءة الفيلسوف اليومية" : "Daily habits & AI pattern reading",
+              desc: ar
+                ? "سجّل عاداتك وأفكارك ليقرأ الذكاء الاصطناعي الأسبوعي نمطك الخفي ونقطة قوتك في تقرير فلسفي شخصي."
+                : "Log your habits and reflections and receive an AI philosophical reading across your tracker and consented journal.",
+            },
+            {
+              href: "/quotes",
+              tag: ar ? "٠٥ · الأرشيف الموثّق" : "05 · QUOTES",
+              title: ar ? "اقتباسات محققة المصادر وبطاقات" : "Verified primary-source quotes",
+              desc: ar
+                ? "تصفّح أقوالاً موثّقة بالمصدر الأصلي والترجمة، وناقش أي قول مباشرة مع صاحبه أو حمّله كبطاقة."
+                : "Explore cited classical passages, discuss any quote live, or export refined keepsake cards.",
+            },
+            {
+              href: "/pricing",
+              tag: ar ? "٠٦ · العضويات والمحراب" : "06 · MEMBERSHIP",
+              title: ar ? "مكتبة الكتب والمقابلات الشهرية" : "Books library & monthly live sessions",
+              desc: ar
+                ? "عضويات واضحة بالدولار الأمريكي تفتح الكتب والمختارات الفلسفية، التحليل اليومي، ودائرة المحراب الشهرية."
+                : "Transparent USD tiers unlocking our curated book library, daily AI briefs, and monthly live interviews.",
+            },
+          ].map((card) => (
+            <Link key={card.href} href={card.href} className="home-eco-card group">
+              <small className="display-latin">{card.tag}</small>
+              <h3>{card.title}</h3>
+              <p>{card.desc}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Hairline Divider */}

@@ -1,12 +1,12 @@
 {
   "name": "عقل في صندوق | Mind in a Box",
   "short_name": "عقل في صندوق",
-  "description": "ملاذك الفلسفي للذكاء الاصطناعي. اسأل، تأمّل، وابنِ وعيك — في بيئة معزولة عن ضجيج العالم.",
-  "start_url": "/",
+  "description": "ملاذك الفلسفي للذكاء الاصطناعي. حاور ستة فلاسفة بلهجتك، اكتب في مفكرتك الخاصة، واحصل على تحليل يومي لوعيك.",
+  "start_url": "/?source=pwa",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#050505",
-  "theme_color": "#d4af37",
+  "orientation": "any",
+  "background_color": "#0E1118",
+  "theme_color": "#C9A962",
   "icons": [
     {
       "src": "/favicon/android-chrome-192x192.png",
@@ -31,11 +31,33 @@
       "type": "image/png"
     }
   ],
-  "categories": [
-    "lifestyle",
-    "education",
-    "productivity"
+  "shortcuts": [
+    {
+      "name": "حوار الحكماء",
+      "short_name": "الحكمة",
+      "url": "/wisdom",
+      "icons": [{ "src": "/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "المناظرة الفلسفية",
+      "short_name": "الحوار",
+      "url": "/dialogue",
+      "icons": [{ "src": "/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "المفكرة الخاصة",
+      "short_name": "المفكرة",
+      "url": "/journal",
+      "icons": [{ "src": "/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "متتبع الوعي والتحليل",
+      "short_name": "المتتبع",
+      "url": "/tracker",
+      "icons": [{ "src": "/favicon/android-chrome-192x192.png", "sizes": "192x192" }]
+    }
   ],
+  "categories": ["lifestyle", "productivity", "books"],
   "lang": "ar",
   "dir": "rtl",
   "prefer_related_applications": false,

@@ -1,27 +1,36 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, Trash2 } from "lucide-react";
+import { MessageCircle, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { deleteDoc, doc } from "firebase/firestore";
+import { DailyPhilosopherBrief } from "@/components/DailyPhilosopherBrief";
 import { db, paths } from "@/lib/firebase";
 import {
   FirebaseRequired,
   useFirebaseNotice,
 } from "@/lib/firebase/FirebaseRequired";
-import { useAppStore, type EntryKind } from "@/lib/store";
 import { useSession, useTrackerEntries, writeEntry } from "@/lib/session";
+import { useAppStore, type EntryKind } from "@/lib/store";
 import { TIER_DEFINITIONS, tierSatisfies, type Tier } from "@/lib/tiers";
 
 const KINDS: Array<{ id: EntryKind; label: string; hint: string }> = [
-  { id: "habit", label: "عادة", hint: "ما الذي غرسته اليوم؟" },
-  { id: "thought", label: "فكرة", hint: "ما الذي شغلك؟" },
-  { id: "time", label: "وقت", hint: "أين ذهبت ساعتك؟" },
+  { id: "habit", label: "عادة", hint: "ما العادة التي غرستها أو راقبتها اليوم؟" },
+  { id: "thought", label: "فكرة", hint: "ما الفكرة التي تشغل بالك الآن؟" },
+  { id: "time", label: "وقت", hint: "أين ذهبت ساعتك الأثمن اليوم؟" },
 ];
 
-const DAY_LABELS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const DAY_LABELS = [
+  "الأحد",
+  "الاثنين",
+  "الثلاثاء",
+  "الأربعاء",
+  "الخميس",
+  "الجمعة",
+  "السبت",
+];
 
-/** Last seven days as local-midnight timestamps, oldest first. */
 function lastSevenDays(now: number): number[] {
   const days: number[] = [];
   for (let offset = 6; offset >= 0; offset -= 1) {
@@ -38,14 +47,9 @@ function entryLimitFor(tier: Tier): number | null {
 }
 
 /**
- * Daily Tracker.
- *
- * Firestore-backed via `onSnapshot`, so the offline cache keeps the chart
- * populated without a connection and writes queue for sync. The zustand store
- * holds a mirror purely so the bars paint on first frame.
+ * Daily Tracker connected directly with Daily AI Philosopher Analysis.
  */
 export function DailyTracker() {
-  // Console-only diagnosis of an absent Firebase config. See `FirebaseRequired`.
   useFirebaseNotice("/tracker");
 
   const { state } = useSession();
@@ -63,7 +67,6 @@ export function DailyTracker() {
 
   const limit = entryLimitFor(tier);
   const unlocked = tierSatisfies(tier, "oracle");
-
   const days = useMemo(() => lastSevenDays(Date.now()), []);
 
   const buckets = useMemo(
@@ -79,6 +82,15 @@ export function DailyTracker() {
       }),
     [days, entries]
   );
+
+  const breakdown = useMemo(() => {
+    const counts: Record<EntryKind, number> = { habit: 0, thought: 0, time: 0 };
+    for (const e of entries) {
+      counts[e.kind] = (counts[e.kind] ?? 0) + 1;
+    }
+    const maxCat = Math.max(1, counts.habit, counts.thought, counts.time);
+    return { counts, maxCat };
+  }, [entries]);
 
   const peak = Math.max(1, ...buckets.map((b) => b.count));
   const total = buckets.reduce((sum, b) => sum + b.count, 0);
@@ -101,7 +113,7 @@ export function DailyTracker() {
     if (limit !== null && todayCount >= limit) {
       setNotice(
         tier === "free"
-          ? `بلغت حدّ اليوم في المستوى المجاني (${limit}). العضوية تفتح تتبّعاً غير محدود.`
+          ? `بلغت حدّ اليوم في المستوى المجاني (${limit}). العضوية تفتح تتبّعاً غير محدود وتحليلاً يومياً.`
           : "بلغت حدّ الإدخالات لهذا اليوم."
       );
       return;
@@ -118,8 +130,6 @@ export function DailyTracker() {
   const remove = async (id: string) => {
     removeEntry(id);
     if (!uid || !db) return;
-    // The local mirror uses a client UUID for offline writes; a real Firestore
-    // doc id is what the rules check, so only delete when it is one.
     if (id.length === 20) {
       try {
         await deleteDoc(doc(db, `${paths.userEntries(uid)}/${id}`));
@@ -129,10 +139,6 @@ export function DailyTracker() {
     }
   };
 
-  /* â”€â”€ Session states â”€â”€
-     `loading` must not fall through to the full tracker: that flashes the
-     signed-in surface (and the limit meter) at an anonymous visitor before
-     auth has resolved. */
   if (state === "loading") {
     return (
       <div className="mx-auto w-full max-w-4xl px-5 py-10 sm:py-14">
@@ -142,14 +148,7 @@ export function DailyTracker() {
       </div>
     );
   }
-  /*
-     * `unavailable` means Firebase is absent from this build, not that the visitor did
-     * anything wrong. The old copy told the reader to add keys in environment
-     * variables: on a public page that is a map of what is missing, and it reads as an
-     * accusation that the visitor should have configured something. `FirebaseRequired`
-     * states the absence and offers a route that works; the key names go to the console
-     * via `useFirebaseNotice`.
-     */
+
   if (state === "unavailable") {
     return (
       <FirebaseRequired title="متتبع الوعي">
@@ -159,64 +158,114 @@ export function DailyTracker() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-8 px-5 py-10 sm:py-14">
+    <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
       <header className="text-center">
-        <h1 className="gold-text-glow display-arabic text-3xl font-bold text-gold-light sm:text-4xl">
-          متتبع الوعي
+        <p className="display-latin text-[11px] tracking-[0.26em] text-gold-muted uppercase">
+          AWARENESS TRACKER · DAILY HABITS
+        </p>
+        <h1 className="gold-text-glow display-arabic mt-1.5 text-3xl font-bold text-ink-1 sm:text-4xl">
+          متتبع الوعي اليومي
         </h1>
-        <p className="display-arabic mt-3 text-sm text-gold-muted">
-          راقب عاداتك وأفكارك ومجرى وقتك يوماً بيوم
+        <p className="display-arabic mt-3 text-sm text-ink-2">
+          راقب عاداتك وأفكارك ومجرى وقتك يوماً بيوم، ودع الفيلسوف يقرأ لك الخيط الجامع بينها
         </p>
       </header>
 
-      {/* â”€â”€ Gold bar chart â”€â”€ */}
-      <section className="panel p-6 sm:p-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs text-ink-3">الأسبوع</p>
-            <p className="display-arabic mt-1 text-lg text-gold-light">{total} إدخال</p>
-          </div>
-          <div className="flex items-center gap-5 text-xs text-gold-muted">
-            <Stat label="سلسلة" value={`${streak} يوم`} />
-            <Stat label="ذروة" value={`${peak} / يوم`} />
-            {!unlocked && <Stat label="حدّ اليوم" value={`${todayCount} / ${limit}`} />}
-          </div>
-        </div>
+      {/* Connected Daily AI Philosopher Brief */}
+      <DailyPhilosopherBrief source="tracker" />
 
-        <div className="flex h-40 items-end gap-2 sm:gap-3" role="img" aria-label={`توزيع الإدخالات على آخر سبعة أيام، المجموع ${total}`}>
-          {buckets.map((bucket, index) => {
-            const ratio = bucket.count / peak;
-            const isToday = index === buckets.length - 1;
-            return (
-              <div key={bucket.dayStart} className="flex h-full flex-1 flex-col justify-end gap-2">
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: `${Math.max(3, ratio * 100)}%` }}
-                  transition={{
-                    duration: 0.7,
-                    delay: index * 0.06,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`w-full rounded-t-md ${
-                    isToday
-                      ? "bg-gradient-to-t from-gold-dark/40 to-gold-light shadow-[0_0_14px_rgba(212,175,55,0.55)]"
-                      : "bg-gradient-to-t from-gold-dark/20 to-gold/70"
-                  }`}
-                />
-                <span
-                  className={`text-center text-[11px] font-medium ${
-                    isToday ? "text-gold-light" : "text-ink-3"
-                  }`}
+      {/* Weekly Chart + Category Distribution */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <section className="panel p-6 sm:p-7 lg:col-span-2">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs text-ink-3">إجمالي الأسبوع</p>
+              <p className="display-arabic mt-1 text-xl font-bold text-gold-light">
+                {total} إدخال
+              </p>
+            </div>
+            <div className="flex items-center gap-5 text-xs text-ink-2">
+              <Stat label="سلسلة" value={`${streak} يوم`} />
+              <Stat label="ذروة" value={`${peak} / يوم`} />
+              {!unlocked && <Stat label="حدّ اليوم" value={`${todayCount} / ${limit}`} />}
+            </div>
+          </div>
+
+          <div
+            className="flex h-40 items-end gap-2 sm:gap-3"
+            role="img"
+            aria-label={`توزيع الإدخالات على آخر سبعة أيام، المجموع ${total}`}
+          >
+            {buckets.map((bucket, index) => {
+              const ratio = bucket.count / peak;
+              const isToday = index === buckets.length - 1;
+              return (
+                <div
+                  key={bucket.dayStart}
+                  className="flex h-full flex-1 flex-col justify-end gap-2"
                 >
-                  {bucket.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={{ height: `${Math.max(4, ratio * 100)}%` }}
+                    transition={{
+                      duration: 0.7,
+                      delay: index * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`w-full rounded-t-md ${
+                      isToday
+                        ? "bg-gradient-to-t from-gold-dark/45 to-gold-light shadow-[0_0_14px_rgba(212,175,55,0.45)]"
+                        : "bg-gradient-to-t from-gold-dark/20 to-gold/75"
+                    }`}
+                  />
+                  <span
+                    className={`text-center text-[11px] font-medium ${
+                      isToday ? "text-gold-light" : "text-ink-3"
+                    }`}
+                  >
+                    {bucket.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-      {/* â”€â”€ Composer â”€â”€ */}
+        <section className="panel flex flex-col justify-between p-6 sm:p-7">
+          <div>
+            <h2 className="display-arabic text-base font-bold text-ink-1">توازن الانتباه</h2>
+            <p className="mt-1 text-xs text-ink-3">توزيع سجلاتك بين العادة والفكرة والوقت</p>
+          </div>
+          <div className="mt-5 space-y-4">
+            {KINDS.map((k) => {
+              const val = breakdown.counts[k.id];
+              const pct = Math.round((val / breakdown.maxCat) * 100);
+              return (
+                <div key={k.id}>
+                  <div className="mb-1.5 flex items-center justify-between text-xs">
+                    <span className="font-medium text-ink-1">{k.label}</span>
+                    <span className="text-ink-3">{val}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-surface-1 border border-hairline">
+                    <div
+                      className="h-full rounded-full bg-gold transition-all duration-500"
+                      style={{ width: `${Math.max(val > 0 ? 8 : 0, pct)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <Link
+            href="/journal"
+            className="mt-5 inline-flex items-center justify-center rounded-full border border-hairline bg-surface-1 px-4 py-2.5 text-xs font-medium text-ink-1 hover:border-gold/45"
+          >
+            افتح المفكرة الفلسفية
+          </Link>
+        </section>
+      </div>
+
+      {/* Composer */}
       <section className="panel p-6 sm:p-8">
         <div className="mb-5 flex flex-wrap gap-2">
           {KINDS.map((item) => (
@@ -248,21 +297,29 @@ export function DailyTracker() {
 
           <div className="flex items-center justify-between gap-4">
             <span className="text-[11px] text-ink-3">{text.length} / 500</span>
-            <button type="submit" disabled={!text.trim() || saving} className="btn-gold px-7 py-3">
+            <button
+              type="submit"
+              disabled={!text.trim() || saving}
+              className="btn-gold px-7 py-3 disabled:opacity-45"
+            >
               <span>
                 <Plus className="me-1 inline size-4" />
-                {saving ? "جارٍ الحفظ…" : "سجّل"}
+                {saving ? "جارٍ الحفظ…" : "سجّل الآن"}
               </span>
             </button>
           </div>
         </form>
 
-        {notice && <p className="mt-4 text-xs text-gold">{notice}</p>}
-        {error && <p role="alert" className="mt-4 text-xs text-red-300/85">{error}</p>}
+        {notice && <p className="mt-4 text-xs text-gold-light">{notice}</p>}
+        {error && (
+          <p role="alert" className="mt-4 text-xs text-gold-light">
+            {error}
+          </p>
+        )}
         {syncing && <p className="mt-4 text-xs text-ink-3">جارٍ المزامنة…</p>}
       </section>
 
-      {/* â”€â”€ Feed â”€â”€ */}
+      {/* Feed */}
       <section className="space-y-3">
         <AnimatePresence initial={false}>
           {entries.slice(0, 40).map((entry) => (
@@ -272,10 +329,10 @@ export function DailyTracker() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, x: -20 }}
-              className="panel-inset group flex items-start justify-between gap-4 p-4"
+              className="panel-inset group flex flex-wrap items-start justify-between gap-4 p-4"
             >
-              <div className="min-w-0">
-                <div className="mb-1 flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="mb-1.5 flex items-center gap-2">
                   <span className="chip px-2.5 py-0.5 text-[10px]">
                     {KINDS.find((k) => k.id === entry.kind)?.label ?? entry.kind}
                   </span>
@@ -291,26 +348,38 @@ export function DailyTracker() {
                     })}
                   </time>
                 </div>
-                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-gold-muted">
+                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-1">
                   {entry.text}
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => void remove(entry.id)}
-                aria-label="حذف الإدخال"
-                className="shrink-0 rounded-full p-2 text-ink-3 opacity-0 transition-all hover:text-red-300/80 focus-visible:opacity-100 group-hover:opacity-100"
-              >
-                <Trash2 className="size-4" />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <Link
+                  href={`/wisdom?q=${encodeURIComponent(
+                    `سجلتُ اليوم في متتبع الوعي: «${entry.text.slice(0, 260)}». كيف تقرأ هذا من زاويتك الفلسفية؟`
+                  )}`}
+                  aria-label="ناقش مع فيلسوف"
+                  className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-gold/30 bg-surface-solid px-3 py-1 text-[11px] font-medium text-gold-light hover:border-gold/60"
+                >
+                  <MessageCircle className="size-3.5" aria-hidden="true" />
+                  <span>ناقش</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void remove(entry.id)}
+                  aria-label="حذف الإدخال"
+                  className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-full border border-hairline text-ink-3 transition-colors hover:border-rose-500/40 hover:text-ink-1"
+                >
+                  <Trash2 className="size-3.5" />
+                </button>
+              </div>
             </motion.article>
           ))}
         </AnimatePresence>
 
         {entries.length === 0 && (
           <p className="display-arabic py-8 text-center text-sm text-ink-3">
-            لا شيء بعد. أول إدخال هو أثقل خطوة.
+            لا توجد سجلات بعد. أول ملاحظة تكتبها هنا تفتح أمامك القراءة الفلسفية اليومية.
           </p>
         )}
       </section>
@@ -322,7 +391,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-[10px] text-ink-3">{label}</p>
-      <p className="display-arabic mt-0.5 text-sm text-gold-light">{value}</p>
+      <p className="display-arabic mt-0.5 text-sm font-semibold text-gold-light">{value}</p>
     </div>
   );
 }

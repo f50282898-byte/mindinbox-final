@@ -426,6 +426,58 @@
   letter-spacing: 0.1em;
 }
 
+/* Connected Sanctuary Ecosystem Grid */
+.home-ecosystem {
+  margin-block: 1rem 2rem;
+}
+.home-ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.home-eco-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  background: var(--surface-solid);
+  box-shadow: var(--specular-hairline);
+  transition: transform 220ms var(--ease-silk), border-color 220ms var(--ease-silk), box-shadow 220ms var(--ease-silk);
+}
+.home-eco-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--gold) / 0.45);
+  box-shadow: var(--shadow-2), var(--specular-hairline);
+}
+.home-eco-card small {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.home-eco-card h3 {
+  font-family: var(--font-display-ar);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.home-eco-card p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+@media (max-width: 960px) {
+  .home-ecosystem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .home-ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Reading Table */
 .reading-table {
   max-width: 1280px;

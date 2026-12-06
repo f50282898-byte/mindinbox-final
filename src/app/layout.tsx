@@ -72,15 +72,25 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  appleWebApp: {
+    capable: true,
+    title: "عقل في صندوق",
+    statusBarStyle: "black-translucent",
+  },
   keywords: [
     "فلسفة",
-    "ذكاء اصطناعي",
+    "ذكاء اصطناعي عربي",
+    "فيلسوف بالذكاء الاصطناعي",
     "تأمل",
-    "وعي",
-    "مفكرة",
+    "وعي يومي",
+    "مفكرة فلسفية",
+    "متتبع العادات والأفكار",
+    "أفلاطون",
+    "ماركوس أوريليوس",
+    "أبو حامد الغزالي",
     "AI philosophy",
-    "philosophy",
-    "reflection",
+    "Mind in a Box",
+    "Stoic reflection",
   ],
   authors: [{ name: "عقل في صندوق" }],
   alternates: {
@@ -116,8 +126,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#f8f4e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E1118" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
   ],
   colorScheme: "dark light",
   width: "device-width",

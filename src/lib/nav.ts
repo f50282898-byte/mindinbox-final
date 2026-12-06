@@ -200,6 +200,7 @@ export const INDEXABLE_ROUTES = [
   "/paths",
   "/quotes",
   "/pricing",
+  "/refund",
   "/privacy",
   "/terms",
 ] as const;

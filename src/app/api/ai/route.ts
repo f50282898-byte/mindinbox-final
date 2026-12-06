@@ -5,6 +5,7 @@ import { z } from "zod";
 import { breakerSnapshot } from "@/lib/ai/breaker";
 import { runChain, type AttemptRecord } from "@/lib/ai/chain";
 import { DEFAULT_PERSONA_ID, getPersona, PERSONAS } from "@/lib/ai/personas";
+import { dialectDirective } from "@/lib/ai/dialect";
 import { usableChain } from "@/lib/ai/providers";
 import { AI_DISCLOSURE_AR, buildSystemPrompt } from "@/lib/ai/prompts";
 import { applyRemoteAiSettings, resolveAiSettings, type AiSettings } from "@/lib/ai/settings";
@@ -374,11 +375,13 @@ export async function POST(request: Request) {
   }
 
   const persona = getPersona(parsed.personaId ?? DEFAULT_PERSONA_ID);
+  const lastUserTurn = [...turns].reverse().find((t) => t.role === "user")?.content ?? "";
   const { messages, sanitised } = buildMessages({
     system: buildSystemPrompt({
       persona,
       extraRules: [
-        `حافظ على البصمة الفكرية الخاصة بـ ${persona.nameAr} واختم رسالتك بتوقيعٍ وجيز يحمل روحه واسمه.`,
+        `حافظ على البصمة الفكرية الخاصة بـ ${persona.nameAr} وكأنه حكيم معاصر يعيش معنا اليوم، واختم رسالتك بتوقيعٍ وجيز يحمل روحه واسمه.`,
+        dialectDirective(lastUserTurn),
       ],
     }),
     turns,

@@ -3,9 +3,9 @@
  * Provides offline support for the journal and cached assets
  */
 
-const CACHE_NAME = 'mindinbox-v1-06c935d9';
-const STATIC_CACHE = 'mindinbox-static-v1';
-const DYNAMIC_CACHE = 'mindinbox-dynamic-v1';
+const CACHE_NAME = 'mindinbox-v2-20261206';
+const STATIC_CACHE = 'mindinbox-static-v2';
+const DYNAMIC_CACHE = 'mindinbox-dynamic-v2';
 
 // Assets to cache immediately on install
 const STATIC_ASSETS = [
@@ -18,11 +18,14 @@ const STATIC_ASSETS = [
   '/paths',
   '/quotes',
   '/pricing',
+  '/refund',
   '/privacy',
   '/terms',
   '/favicon/site.webmanifest',
   '/favicon/android-chrome-192x192.png',
   '/favicon/android-chrome-512x512.png',
+  '/images/logo-light.webp',
+  '/images/logo-dark.webp',
   '/og.png',
 ];
 
